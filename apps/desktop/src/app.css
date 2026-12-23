@@ -90,6 +90,10 @@ button {
   border-radius: 6px;
   padding: 0.35rem 0.7rem;
   cursor: pointer;
+  /* Reflow em 320 px / 200%: rótulo quebra em vez de estourar a viewport. */
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 button:hover {
@@ -209,6 +213,7 @@ header.top h1 span {
   font-size: 0.95rem;
   margin: 0 0 0.6rem;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem;
   align-items: baseline;
@@ -218,6 +223,7 @@ header.top h1 span {
   color: var(--muted);
   font-weight: 400;
   font-size: 0.8rem;
+  overflow-wrap: anywhere;
 }
 
 /* Tree */
@@ -405,6 +411,7 @@ dialog h2 {
 
 .dialog-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.5rem;
   margin-top: 1rem;

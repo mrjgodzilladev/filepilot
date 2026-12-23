@@ -6,8 +6,6 @@ apps/desktop/test-results/
 apps/desktop/playwright-report/
 apps/desktop/blob-report/
 apps/desktop/.vite/
-# ícone PNG é gerado a partir de icon.svg (ver icons/README.md)
-apps/desktop/src-tauri/icons/icon.png
 
 # Python/editor/temporários
 __pycache__/

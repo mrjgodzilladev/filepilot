@@ -1,7 +1,8 @@
 # Ícones
 
 - `icon.svg` é a obra original do projeto (Apache-2.0), desenhada para o FilePilot.
-- `icon.png` (512×512) é **gerado** a partir do SVG e não é versionado:
+- `icon.png` (512×512) é gerado do SVG **e versionado** porque o Tauri o lê em
+  tempo de compilação:
 
   ```bash
   rsvg-convert -w 512 -h 512 icon.svg -o icon.png
