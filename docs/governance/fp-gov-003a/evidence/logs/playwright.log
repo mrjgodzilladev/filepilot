@@ -1,0 +1,22 @@
+npm notice run fp-desktop-spike@0.0.0 npx
+npm notice run 'playwright' test
+[WebServer] npm notice run fp-desktop-spike@0.0.0 dev
+[WebServer] npm notice run vite
+
+Running 13 tests using 2 workers
+
+  ✓   2 [chromium] › tests/a11y.spec.ts:5:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › axe sem violações sérias ou críticas (1.3s)
+  ✓   3 [chromium] › tests/a11y.spec.ts:16:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › skip link é o primeiro foco e leva ao main (221ms)
+  ✓   4 [chromium] › tests/a11y.spec.ts:25:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › tabela: seleção por teclado e checkbox sincronizado (204ms)
+  ✓   1 [chromium] › tests/ipc-mock.spec.ts:205:3 › workspace com IPC mockado (não é o runtime Tauri) › exibe raiz, progresso e resultado da varredura assíncrona (1.7s)
+  ✓   5 [chromium] › tests/a11y.spec.ts:35:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › árvore: setas navegam e expandem (241ms)
+  ✓   6 [chromium] › tests/ipc-mock.spec.ts:222:3 › workspace com IPC mockado (não é o runtime Tauri) › pesquisa envia o contrato documentado e trata caminho não-UTF8 (312ms)
+  ✓   7 [chromium] › tests/a11y.spec.ts:49:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › diálogo: abre, contém foco, Escape fecha e devolve foco (281ms)
+  ✓   8 [chromium] › tests/ipc-mock.spec.ts:241:3 › workspace com IPC mockado (não é o runtime Tauri) › erro do IPC vira alerta acessível (253ms)
+  ✓   9 [chromium] › tests/a11y.spec.ts:61:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › lista virtualizada: poucas opções no DOM e navegação por teclado (197ms)
+  ✓  10 [chromium] › tests/a11y.spec.ts:75:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › escala de texto 200% e viewport estreito sem overflow horizontal (237ms)
+  ✓  11 [chromium] › tests/a11y.spec.ts:92:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › tema de alto contraste aplica tokens (200ms)
+  ✓  12 [chromium] › tests/a11y.spec.ts:103:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › movimento reduzido zera transições (199ms)
+  ✓  13 [chromium] › tests/a11y.spec.ts:113:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › foco visível em elementos interativos (201ms)
+
+  13 passed (4.7s)

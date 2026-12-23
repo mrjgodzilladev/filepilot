@@ -1,0 +1,139 @@
+{
+  "note": "armazenamento f\u00edsico local; cache N\u00c3O foi limpo (proibido)",
+  "filesystem": {
+    "filesystem": "btrfs",
+    "device": 58,
+    "path_role": "diret\u00f3rio de fixtures descart\u00e1veis dentro do projeto"
+  },
+  "budget": {
+    "disk_gib": 1,
+    "minutes": 15,
+    "rss_gib": 2
+  },
+  "payload_sizes_bytes": [
+    0,
+    32,
+    256,
+    1024,
+    8192
+  ],
+  "duration_s": 25.0,
+  "runs": [
+    {
+      "cancel_ms": {
+        "max": 0.579362,
+        "median": 0.435033,
+        "min": 0.385517
+      },
+      "duplicate_candidates_ms": 0.13136499999999998,
+      "entries": 1100,
+      "errors": 0,
+      "files_per_sec_warm": 313589.09850261203,
+      "hash_latency_ms": {
+        "p50": 0.010119,
+        "p95": 0.013937
+      },
+      "hash_ms": 11.171498999999999,
+      "inventory_ms": 0.09806000000000001,
+      "label": "physical-1000",
+      "regular_files": 1000,
+      "reps": 5,
+      "rss_mb": 3.296875,
+      "scan_ms": {
+        "first": 3.577039,
+        "max": 4.612625,
+        "min": 3.1801500000000003,
+        "warm_median": 3.507775
+      },
+      "search_ms": 0.67117,
+      "fixture_apparent_mb": 1.81
+    },
+    {
+      "cancel_ms": {
+        "max": 0.462757,
+        "median": 0.348435,
+        "min": 0.330951
+      },
+      "duplicate_candidates_ms": 1.206016,
+      "entries": 10100,
+      "errors": 0,
+      "files_per_sec_warm": 604091.1565181646,
+      "hash_latency_ms": {
+        "p50": 0.009379,
+        "p95": 0.012695
+      },
+      "hash_ms": 103.00715000000001,
+      "inventory_ms": 0.881727,
+      "label": "physical-10000",
+      "regular_files": 10000,
+      "reps": 5,
+      "rss_mb": 6.31640625,
+      "scan_ms": {
+        "first": 17.660664,
+        "max": 19.38786,
+        "min": 16.653895,
+        "warm_median": 16.719331
+      },
+      "search_ms": 4.919007000000001,
+      "fixture_apparent_mb": 18.13
+    },
+    {
+      "cancel_ms": {
+        "max": 0.550496,
+        "median": 0.386067,
+        "min": 0.371279
+      },
+      "duplicate_candidates_ms": 7.905729,
+      "entries": 50100,
+      "errors": 0,
+      "files_per_sec_warm": 595580.4223656639,
+      "hash_latency_ms": {
+        "p50": 0.009859,
+        "p95": 0.012504
+      },
+      "hash_ms": 538.5606939999999,
+      "inventory_ms": 4.99382,
+      "label": "physical-50000",
+      "regular_files": 50000,
+      "reps": 3,
+      "rss_mb": 18.3046875,
+      "scan_ms": {
+        "first": 86.51277999999999,
+        "max": 86.51277999999999,
+        "min": 79.591465,
+        "warm_median": 84.119622
+      },
+      "search_ms": 24.332378000000002,
+      "fixture_apparent_mb": 90.64
+    },
+    {
+      "cancel_ms": {
+        "max": 0.5340539999999999,
+        "median": 0.36622899999999997,
+        "min": 0.353394
+      },
+      "duplicate_candidates_ms": 27.128472000000002,
+      "entries": 100100,
+      "errors": 0,
+      "files_per_sec_warm": 599031.0287121555,
+      "hash_latency_ms": {
+        "p50": 0.009599,
+        "p95": 0.012374
+      },
+      "hash_ms": 1065.896912,
+      "inventory_ms": 14.393285,
+      "label": "physical-100000",
+      "regular_files": 100000,
+      "reps": 1,
+      "rss_mb": 17.3515625,
+      "scan_ms": {
+        "first": 167.10319700000002,
+        "max": 167.10319700000002,
+        "min": 167.10319700000002,
+        "warm_median": 167.10319700000002
+      },
+      "search_ms": 49.427544,
+      "fixture_apparent_mb": 181.27
+    }
+  ]
+}

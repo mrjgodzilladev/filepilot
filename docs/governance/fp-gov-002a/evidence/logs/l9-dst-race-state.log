@@ -1,0 +1,7 @@
+L9 execute_session   = Ok((0, 1))
+L9 estado final      = Executing
+L9 error registrado  = None
+L9 origem existe     = true, destino existe = true
+L9 recovery decisões = ["Executing->RecoveryRequired"]
+L9 estado pós-recovery = RecoveryRequired
+L9 VEREDITO: falha de rename deixa EXECUTING sem erro; recovery classifica

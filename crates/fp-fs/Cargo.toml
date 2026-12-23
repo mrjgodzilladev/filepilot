@@ -1,0 +1,15 @@
+[package]
+name = "fp-fs"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+blake3 = "1.8.9"
+fp-domain = { version = "0.1.0", path = "../fp-domain" }
+fp-sys = { version = "0.1.0", path = "../fp-sys" }
+thiserror = "2.0.21"
+
+[lints]
+workspace = true

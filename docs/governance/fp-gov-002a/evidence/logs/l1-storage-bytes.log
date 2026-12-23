@@ -1,0 +1,4 @@
+L1 db path            = /tmp/opencode/fp-gov-002a-lab-scratch/l1/journal
+L1 storage_bytes()    = db 4096 B, wal 0 B
+L1 real files         = db 4096 B, wal 86552 B  (/tmp/opencode/fp-gov-002a-lab-scratch/l1/journal-wal exists: true)
+L1 VEREDITO: wal reportado DIVERGENTE a zero (arquivo não encontrado), WAL real 86552 B

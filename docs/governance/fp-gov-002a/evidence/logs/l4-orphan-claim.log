@@ -1,0 +1,5 @@
+L4 reivindicado por 'morto': op 1
+L4 novo claim        = None
+L4 recover ações     = 0
+L4 estado final      = Planned worker=Some("morto")
+L4 VEREDITO: item fica preso em PLANNED com worker órfão (AUD-06)

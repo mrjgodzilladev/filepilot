@@ -1,0 +1,10 @@
+app=Tauri/WebKitGTK real  driver=tauri-driver+WebKitWebDriver  sessao=305544c9-ab68-4c87-8410-d47b80aae9fe
+[raiz] fp-e2e-root (#1)
+[progresso] Varredura #1: done · 7 entrada(s) · 0 erro(s) · 8 visitada(s)
+[snapshot] Raizfp-e2e-root Entradas8 Arquivos5 Pastas3 Links0 Erros0 Truncadonão
+[pesquisa] Arquivos e pastas que casam com os filtros; 1 de 1 exibidos.Caminho relativoTipoTamanhoModificadoLinksdocs/relatorio.mdregular37 B23/12/2026, 16:03:191
+[inventario] Arquivos5 Bytes aparentes54 B Bytes únicos54 B Economia por hardlink0 B Extensões3
+[duplicatas] 1 grupo(s) · 2 arquivo(s) hasheados · recuperação potencial 3 B (estimativa; nada é apagado).
+[previa] ### Prévia do plano **NENHUMA ALTERAÇÃO FOI FEITA.** Esta é uma simulação de leitura sobre `raiz autorizada` → `mesma raiz`. | # | Status | Operação | Origem | Destino | Risco | Explicação | |---|---|---|---|---|---|---| | 1 | `Ok` | Move | docs/relatorio.md | organizados/relatorio.md | Low | nenhum conflito detectado | **Resumo:** 1 item(ns) · **1 apto(s)** · 0 bloqueado(s) · 0 exigem decisão humana. Espaço adicional estimado: 0 B (0). Itens de origem somam 37 B.
+[erros] (nenhum)
+FIM

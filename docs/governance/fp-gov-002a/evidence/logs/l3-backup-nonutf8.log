@@ -1,0 +1,3 @@
+L3 backup solicitado = "/tmp/opencode/fp-gov-002a-lab-scratch/l3/backup-\xFF.db" existe=false
+L3 backup criado     = "/tmp/opencode/fp-gov-002a-lab-scratch/l3/backup-�.db" existe=true
+L3 VEREDITO: backup foi para o nome lossy, não para o pedido

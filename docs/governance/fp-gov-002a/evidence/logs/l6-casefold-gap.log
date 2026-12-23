@@ -1,0 +1,4 @@
+L6 'ß'.to_lowercase() = "ß"
+L6 'SS'.to_lowercase()= "ss"
+L6 status dos itens  = Ok / Ok
+L6 VEREDITO: colisão case-insensitive real não é detectada (AUD-09)

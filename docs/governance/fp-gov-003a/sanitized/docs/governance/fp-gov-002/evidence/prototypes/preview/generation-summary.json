@@ -1,0 +1,6 @@
+{
+  "directions": 3,
+  "states_per_direction": 18,
+  "total_panels": 54,
+  "output": "<REPO>/docs/governance/fp-gov-002/evidence/prototypes/preview"
+}

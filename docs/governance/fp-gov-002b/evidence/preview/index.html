@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparação D1–D4 · FilePilot (protótipos)</title>
+<style>
+:root{--bg:#101418;--panel:#171d22;--ink:#e9eef2;--muted:#a9b6bf;--line:#2a3740;--acc:#e8b04b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Cantarell",system-ui,sans-serif;padding:24px}
+h1{font-size:22px;margin:0 0 4px}
+p{color:var(--muted);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:20px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h2{font-size:17px;margin:0 0 6px}
+.card p{font-size:14px;margin:0 0 12px}
+a.button{display:inline-block;background:var(--acc);color:#241a05;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:6px;min-height:32px}
+a.secondary{display:inline-block;border:1px solid var(--line);color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:6px;margin-left:6px}
+ol{color:var(--muted);max-width:70ch}
+</style></head>
+<body>
+<h1>Comparação das direções visuais</h1>
+<p>Protótipos estáticos com dados fictícios. Nenhuma execução real, nenhum executor conectado. As direções D1–D3 pertencem à evidência fechada da FP-GOV-002 e não foram alteradas; D4 é desta operação.</p>
+<div class="grid">
+  <div class="card"><h2>D1 · Precision Workspace</h2><p>Densa, técnica, tabela semântica, inspetor contextual.</p><a class="button" href="../../../fp-gov-002/evidence/prototypes/preview/d1.html">Abrir D1</a></div>
+  <div class="card"><h2>D2 · Guided Organization</h2><p>Calma, guiada, uma decisão por tela, cartões.</p><a class="button" href="../../../fp-gov-002/evidence/prototypes/preview/d2.html">Abrir D2</a></div>
+  <div class="card"><h2>D3 · Visual File Studio</h2><p>Espacial, visual, timeline, tiles.</p><a class="button" href="../../../fp-gov-002/evidence/prototypes/preview/d3.html">Abrir D3</a></div>
+  <div class="card"><h2>D4 · Unified Workspace</h2><p>D1 operacional + D2 orientação + D3 inspeção; 18 estados, semântica tabular, texto maior.</p><a class="button" href="d4.html">Abrir D4</a></div>
+</div>
+<h2>Procedimento</h2>
+<ol>
+  <li>Abra cada direção em uma aba.</li>
+  <li>Use os botões numerados no topo para o mesmo estado nas quatro abas.</li>
+  <li>Compare primeiro os estados 7 (tabela), 13 (conflito) e 18 (recuperação).</li>
+  <li>Percorra com Tab/Shift+Tab e setas; verifique foco visível.</li>
+  <li>Reduza a janela para menos de 1000 px e repita.</li>
+</ol>
+<p>D4 corrige: texto pequeno (base 15 px, tabela 13,5 px), pills redundantes, nomes em caixa alta, colunas sem informação, indicadores persistentes e estruturas tabulares sem semântica. Não homologado por humanos.</p>
+</body></html>

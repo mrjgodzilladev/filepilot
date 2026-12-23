@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "tools/*", "apps/desktop/src-tauri"]
+
+[workspace.package]
+license = "Apache-2.0"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+
+# Gate de CI: conjunto padrão do Clippy. O conjunto `pedantic` foi triado
+# na fase M0 e permanece como backlog de estilo (ver 16-DEPENDENCY-AUDIT.md).
+[workspace.lints.clippy]
+all = "warn"

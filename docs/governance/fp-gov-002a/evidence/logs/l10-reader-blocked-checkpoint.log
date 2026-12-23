@@ -1,0 +1,7 @@
+L10 operações escritas com leitor aberto = 2000 em 0.52 s (3871 ops/s)
+L10 WAL com leitor segurando snapshot   = 256.6 MiB
+L10 WAL após checkpoint (leitor aberto) = 256.6 MiB
+L10 WAL após liberar leitor + checkpoint = 0.0 MiB
+L10 CONTROLE sem leitor: 2000 ops em 0.41 s (4925 ops/s), pico de WAL 3.9 MiB
+L10 WAL do controle após checkpoint = 0.0 MiB
+L10 VEREDITO: leitor longo retém o WAL; checkpoint só trunca depois que ele sai

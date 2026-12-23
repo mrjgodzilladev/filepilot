@@ -1,0 +1,207 @@
+   Compiling fp-poc-rs v0.1.0 (<REPO>/tools/fp-poc-rs)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.48s
+     Running unittests src/lib.rs (target/debug/build/fp-core/5fe60a27409ebd99/out/fp_core-5fe60a27409ebd99)
+
+running 22 tests
+test planner::tests::ciclo_detectado ... ok
+test planner::tests::cadeia_e_ordenada_e_destino_ocupado_e_transitorio ... ok
+test planner::tests::colisao_nfc ... ok
+test planner::tests::conflito_de_destino ... ok
+test planner::tests::destino_ocupado_por_symlink ... ok
+test planner::tests::colisao_por_caixa ... ok
+test planner::tests::duplicidade_de_destino ... ok
+test planner::tests::hardlink_e_noop ... ok
+test planner::tests::mesmo_caminho_e_self_move ... ok
+test planner::tests::nome_longo_sinalizado ... ok
+test planner::tests::origem_ilegivel_nao_planeja ... ok
+test planner::tests::nomes_nao_utf8_distintos_nao_colidem_por_lossy ... ok
+test planner::tests::symlink_rejeitado ... ok
+test validation::tests::caminho_absoluto_rejeitado ... ok
+test validation::tests::json_malformado_rejeitado ... ok
+test validation::tests::lista_vazia_rejeitada ... ok
+test validation::tests::nul_rejeitado ... ok
+test validation::tests::payload_valido_aceito ... ok
+test validation::tests::raiz_zero_rejeitada ... ok
+test validation::tests::traversal_rejeitado ... ok
+test validation::tests::payload_grande_rejeitado ... ok
+test validation::tests::itens_demais_rejeitados ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src/lib.rs (target/debug/build/fp-desktop/cbbec55a89d5adc7/out/fp_desktop_lib-cbbec55a89d5adc7)
+
+running 6 tests
+test tests::destino_absoluto_rejeitado ... ok
+test tests::json_malformado_rejeitado ... ok
+test tests::id_duplicado_rejeitado ... ok
+test tests::regra_valida_aceita ... ok
+test tests::traversal_no_destino_rejeitado ... ok
+test tests::payload_gigante_rejeitado ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/fp-desktop/73277ed11f2ec48c/out/fp_desktop-73277ed11f2ec48c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/fp-domain/797dcd93d96c6872/out/fp_domain-797dcd93d96c6872)
+
+running 16 tests
+test identity::tests::mesmo_objeto_exige_dev_ino_e_carimbos ... ok
+test identity::tests::drift_distingue_objeto_de_conteudo ... ok
+test path::tests::rejeita_absoluto ... ok
+test path::tests::preserva_bytes_nao_utf8 ... ok
+test path::tests::aceita_normalizavel ... ok
+test path::tests::rejeita_traversal ... ok
+test path::tests::sinaliza_reservados_windows ... ok
+test rule::tests::empate_com_acoes_diferentes_e_conflito ... ok
+test rule::tests::glob_minimo ... ok
+test rule::tests::prioridade_maior_vence ... ok
+test rule::tests::regra_desabilitada_e_ignorada ... ok
+test rule::tests::validacao_rejeita_id_duplicado ... ok
+test state::tests::caminho_feliz_completo ... ok
+test state::tests::nao_pula_etapas ... ok
+test state::tests::recovery_so_decide_destino_explicito ... ok
+test state::tests::terminal_nao_transiciona ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/fp-fs/6d182d2ba5b86e09/out/fp_fs-6d182d2ba5b86e09)
+
+running 3 tests
+test volume::tests::parseia_linha_com_escape ... ok
+test volume::tests::rede_e_bloqueada ... ok
+test volume::tests::classifica_diretorio_de_teste_como_local_ou_removivel ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/fp-journal/b500defd9924f416/out/fp_journal-b500defd9924f416)
+
+running 22 tests
+test journal::tests::arquivo_corrompido_falha_sem_panic ... ok
+test recovery::tests::ambos_ausentes_exige_revisao ... ok
+test recovery::tests::destino_divergente_exige_revisao ... ok
+test recovery::tests::destino_ok_origem_ausente_commita ... ok
+test recovery::tests::duas_copias_exigem_revisao ... ok
+test recovery::tests::erro_de_sonda_nunca_commita ... ok
+test recovery::tests::nada_aplicado_origem_intacta_falha_sem_retry ... ok
+test journal::tests::schema_futuro_e_rejeitado ... ok
+test journal::tests::abrir_schema_futuro_nao_altera_o_arquivo ... ok
+test journal::tests::configura_wal_full_e_schema ... ok
+test journal::tests::planejado_nao_pode_ser_decidido_pela_recuperacao ... ok
+test journal::tests::persiste_caminhos_nao_utf8 ... ok
+test journal::tests::resultado_e_erro_persistidos ... ok
+test journal::tests::transicao_invalida_rejeitada ... ok
+test journal::tests::falha_injetada_nao_grava_estado ... ok
+test journal::tests::transicao_em_lote_respeita_falha_injetada ... ok
+test journal::tests::persiste_entre_aberturas ... ok
+test journal::tests::caminho_feliz_persistido ... ok
+test journal::tests::transicao_em_lote_valida_tudo_ou_nada ... ok
+test journal::tests::decisao_de_recuperacao_e_auditada ... ok
+test journal::tests::backup_restauravel_e_consistente ... ok
+test journal::tests::dois_workers_nunca_reivindicam_o_mesmo_item ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/lib.rs (target/debug/build/fp-poc-rs/b03e0870d436a172/out/fp_poc_rs-b03e0870d436a172)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/fp-bench.rs (target/debug/build/fp-poc-rs/325c18f172a52f58/out/fp_bench-325c18f172a52f58)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/fp-poc-rs/4fb1280c71c84eb9/out/fp_poc_rs-4fb1280c71c84eb9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/m0_matrix.rs (target/debug/build/fp-poc-rs/1b9841d6334b6770/out/m0_matrix-1b9841d6334b6770)
+
+running 28 tests
+test ciclo_de_movimentacao_e_recusado_pelo_planner ... ok
+test destino_vira_hardlink_da_origem_apos_plano_e_recusado ... ok
+test conteudo_alterado_no_mesmo_objeto_e_invalidado ... ok
+test destino_existente_e_recusado ... ok
+test diretorio_pai_substituido_falha_sem_tocar_origem ... ok
+test movimento_entre_fs_e_bloqueado_no_mvp ... ok
+test falha_de_journal_antes_do_efeito_nao_move ... ok
+test caracteres_de_controle_sao_preservados ... ok
+test arquivo_esparso_maior_que_4gb_e_movido_sem_inchar_o_disco ... ok
+test hardlink_permanece_uma_unica_replica ... ok
+test profundidade_maxima_sinaliza_truncamento ... ok
+test caminho_longo_funciona_ate_path_max ... ok
+test crash_apos_mover_antes_de_confirmar_e_reconciliado ... ok
+test traversal_pelo_payload_nao_chega_ao_executor ... ok
+test duplo_undo_e_recusado ... ok
+test journal_corrompido_falha_e_backup_restaura ... ok
+test origem_substituida_apos_planejamento_e_invalidada ... ok
+test pai_do_destino_trocado_por_symlink_falha ... ok
+test origem_ausente_falha_sem_criar_destino ... ok
+test permissao_negada_no_destino_falha_limpo ... ok
+test nome_nao_utf8_preservado ... ok
+test mudanca_de_caixa_preserva_nome_exato ... ok
+test lote_parcialmente_executado_e_honesto ... ok
+test symlink_introduzido_apos_planejamento_nao_e_seguido ... ok
+test crash_durante_recovery_e_idempotente ... ok
+test rollback_recusado_se_destino_mudou_ou_origem_foi_recriada ... ok
+test nomes_unicode_preservam_bytes ... ok
+test dois_executores_concorrentes_nao_duplicam_itens ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running unittests src/lib.rs (target/debug/build/fp-sys/4acaddb2749e8afd/out/fp_sys-4acaddb2749e8afd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests fp_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests fp_desktop_lib
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests fp_domain
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests fp_fs
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests fp_journal
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests fp_poc_rs
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests fp_sys
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

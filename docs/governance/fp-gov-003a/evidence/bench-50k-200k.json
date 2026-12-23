@@ -1,0 +1,135 @@
+{
+  "environment": {
+    "cpus": 16,
+    "date": "unix:1798053151",
+    "kernel": "7.3.7-2-cachyos",
+    "shm_fs_dev": 28,
+    "work_fs_dev": 57
+  },
+  "runs": [
+    {
+      "cpu_ms": 1320.0,
+      "files": 50000,
+      "fixture_disk_mb": 195.38671875,
+      "hash_latency_ms": {
+        "p50": 0.008917,
+        "p95": 0.010981,
+        "p99": 0.014087
+      },
+      "inventory_files_per_sec": 657956.7665820074,
+      "io_read_bytes": 0.0,
+      "io_write_bytes": 0.0,
+      "reps": 3,
+      "rss_mb": 97.4765625,
+      "stage_range": {
+        "dup_candidates_ms": [
+          5.652952,
+          6.650099
+        ],
+        "dup_confirm_ms": [
+          48.086934,
+          59.121142
+        ],
+        "fs_ops_ms": null,
+        "hash_ms": [
+          483.501063,
+          494.91887
+        ],
+        "inventory_ms": [
+          74.805154,
+          77.718694
+        ],
+        "inventory_report_ms": [
+          3.810538,
+          4.028413
+        ],
+        "journal_batched_ms": null,
+        "journal_ms": null,
+        "plan_ms": [
+          140.081726,
+          144.709796
+        ],
+        "recovery_ms": null,
+        "search_ms": [
+          16.214121000000002,
+          16.650911
+        ]
+      },
+      "stages": {
+        "dup_candidates_ms": 6.171459,
+        "dup_confirm_ms": 55.00825,
+        "fs_ops_ms": null,
+        "hash_ms": 486.892848,
+        "inventory_ms": 75.992835,
+        "inventory_report_ms": 3.866735,
+        "journal_batched_ms": null,
+        "journal_ms": null,
+        "plan_ms": 140.630061,
+        "recovery_ms": null,
+        "search_ms": 16.358484999999998
+      }
+    },
+    {
+      "cpu_ms": 5360.0,
+      "files": 200000,
+      "fixture_disk_mb": 781.32421875,
+      "hash_latency_ms": {
+        "p50": 0.008907,
+        "p95": 0.010861,
+        "p99": 0.014678
+      },
+      "inventory_files_per_sec": 679837.0108442263,
+      "io_read_bytes": 0.0,
+      "io_write_bytes": 0.0,
+      "reps": 1,
+      "rss_mb": 374.76953125,
+      "stage_range": {
+        "dup_candidates_ms": [
+          27.334905,
+          27.334905
+        ],
+        "dup_confirm_ms": [
+          303.230026,
+          303.230026
+        ],
+        "fs_ops_ms": null,
+        "hash_ms": [
+          1946.902681,
+          1946.902681
+        ],
+        "inventory_ms": [
+          294.188161,
+          294.188161
+        ],
+        "inventory_report_ms": [
+          15.806596,
+          15.806596
+        ],
+        "journal_batched_ms": null,
+        "journal_ms": null,
+        "plan_ms": [
+          608.131085,
+          608.131085
+        ],
+        "recovery_ms": null,
+        "search_ms": [
+          65.226389,
+          65.226389
+        ]
+      },
+      "stages": {
+        "dup_candidates_ms": 27.334905,
+        "dup_confirm_ms": 303.230026,
+        "fs_ops_ms": null,
+        "hash_ms": 1946.902681,
+        "inventory_ms": 294.188161,
+        "inventory_report_ms": 15.806596,
+        "journal_batched_ms": null,
+        "journal_ms": null,
+        "plan_ms": 608.131085,
+        "recovery_ms": null,
+        "search_ms": 65.226389
+      }
+    }
+  ]
+}

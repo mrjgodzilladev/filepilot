@@ -1,0 +1,99 @@
+{
+  "environment": {
+    "cpus": 16,
+    "date": "unix:1797956878",
+    "kernel": "7.3.7-2-cachyos",
+    "shm_fs_dev": 28,
+    "work_fs_dev": 57
+  },
+  "runs": [
+    {
+      "cpu_ms": 60.0,
+      "files": 100,
+      "fixture_disk_mb": 4.7265625,
+      "hash_latency_ms": {
+        "p50": 0.008476,
+        "p95": 0.01073,
+        "p99": 0.035346999999999996
+      },
+      "io_read_bytes": 0.0,
+      "io_write_bytes": 0.0,
+      "reps": 3,
+      "rss_mb": 6.3515625,
+      "stages": {
+        "fs_ops_ms": 26.40461,
+        "hash_ms": 1.017007,
+        "inventory_ms": 0.153294,
+        "journal_ms": 20.553310000000003,
+        "plan_ms": 0.16506600000000002,
+        "recovery_ms": 3.761269
+      }
+    },
+    {
+      "cpu_ms": 700.0,
+      "files": 1000,
+      "fixture_disk_mb": 11.671875,
+      "hash_latency_ms": {
+        "p50": 0.008426,
+        "p95": 0.01055,
+        "p99": 0.014588
+      },
+      "io_read_bytes": 0.0,
+      "io_write_bytes": 0.0,
+      "reps": 3,
+      "rss_mb": 10.31640625,
+      "stages": {
+        "fs_ops_ms": 271.106297,
+        "hash_ms": 9.960455,
+        "inventory_ms": 1.350355,
+        "journal_ms": 201.353175,
+        "plan_ms": 2.255627,
+        "recovery_ms": 38.453863
+      }
+    },
+    {
+      "cpu_ms": 5250.0,
+      "files": 10000,
+      "fixture_disk_mb": 70.68359375,
+      "hash_latency_ms": {
+        "p50": 0.009068,
+        "p95": 0.011622,
+        "p99": 0.016111
+      },
+      "io_read_bytes": 0.0,
+      "io_write_bytes": 0.0,
+      "reps": 3,
+      "rss_mb": 29.30859375,
+      "stages": {
+        "fs_ops_ms": 2651.939478,
+        "hash_ms": 99.753824,
+        "inventory_ms": 14.99438,
+        "journal_ms": 2024.733383,
+        "plan_ms": 27.331194,
+        "recovery_ms": 42.673649
+      }
+    },
+    {
+      "cpu_ms": 2410.0,
+      "files": 100000,
+      "fixture_disk_mb": 390.69921875,
+      "hash_latency_ms": {
+        "p50": 0.008807,
+        "p95": 0.011091,
+        "p99": 0.019537
+      },
+      "io_read_bytes": 0.0,
+      "io_write_bytes": 0.0,
+      "reps": 1,
+      "rss_mb": 184.70703125,
+      "stages": {
+        "fs_ops_ms": null,
+        "hash_ms": 977.109332,
+        "inventory_ms": 141.501449,
+        "journal_ms": null,
+        "plan_ms": 275.85580799999997,
+        "recovery_ms": null
+      }
+    }
+  ]
+}

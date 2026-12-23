@@ -1,0 +1,214 @@
+{
+  "note": "cópias derivadas; os originais selados não foram alterados",
+  "files": [
+    {
+      "source": "apps/desktop/shots.mjs",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/apps/desktop/shots.mjs",
+      "replacements": 1,
+      "placeholder": "<REPO>",
+      "source_sha256": "a7ed3f7f938d5cdba4bd64a1f8bd806a6afb7b797d7375a710432a28bd2104b3",
+      "sanitized_sha256": "00aa8d50a6e0ef7cc98eb2b93213b67dda8711d1d212812ad88ae2394970b499"
+    },
+    {
+      "source": "docs/governance/fp-gov-001/00-BASELINE-AUDIT.md",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-001/00-BASELINE-AUDIT.md",
+      "replacements": 1,
+      "placeholder": "<REPO>",
+      "source_sha256": "8860598b1c8c43200bf0edeecff0ee358e3ec86714441af4d6ad2725c3de2448",
+      "sanitized_sha256": "de4328cf21a258e8d5f1661c841b462708906ec3e96b73b5ac62368fc0611c20"
+    },
+    {
+      "source": "docs/governance/fp-gov-002/02-BASELINE-RECOVERY.md",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-002/02-BASELINE-RECOVERY.md",
+      "replacements": 2,
+      "placeholder": "<REPO>",
+      "source_sha256": "b9825726012e8a2765ed5323fdc3662b29f0427eb827cd2c3fa43862da9d23fe",
+      "sanitized_sha256": "50f31669e10c6bebe2ab65975bb04a00a156a86a66987c521cf353b394c1fa48"
+    },
+    {
+      "source": "docs/governance/fp-gov-002/35-FINAL-REPORT.md",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-002/35-FINAL-REPORT.md",
+      "replacements": 1,
+      "placeholder": "<REPO>",
+      "source_sha256": "d9f98d225f52f9462fe5c698492d4194e4e55dc337853c214d765f25de1f0d95",
+      "sanitized_sha256": "555dedecb7efa14cbe8510c8ac991544863aa0da5791701711f3af98dc47ff09"
+    },
+    {
+      "source": "docs/governance/fp-gov-002/36-ARTIFACT-INDEX.md",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-002/36-ARTIFACT-INDEX.md",
+      "replacements": 1,
+      "placeholder": "<REPO>",
+      "source_sha256": "1afb6266f75654ddf774539ceb974bb7c50abaefab13f64e9f4c01cdafc9172f",
+      "sanitized_sha256": "8c578f58a412dd8badcc3b1d957f92704d8038bc0d4cf78b02c3dabc8f0c3a42"
+    },
+    {
+      "source": "docs/governance/fp-gov-002/evidence/logs/cargo-test-final.log",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-002/evidence/logs/cargo-test-final.log",
+      "replacements": 1,
+      "placeholder": "<REPO>",
+      "source_sha256": "023aca64268fb8de5d689eab7c73ff40b028970048352544ee45a872b78b601e",
+      "sanitized_sha256": "b42e1ace6a1c94e32cd4ece5206193b86f8c54d58cf6111d11ed04da50ec5aad"
+    },
+    {
+      "source": "docs/governance/fp-gov-002/evidence/logs/clippy-final.log",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-002/evidence/logs/clippy-final.log",
+      "replacements": 2,
+      "placeholder": "<REPO>",
+      "source_sha256": "2211f6462b36ee407b0357d8c248bed8fc622f0f41a94cb3039b8236761fc063",
+      "sanitized_sha256": "7e52a54be103a054c431200a1da481602190b9611014f87ec07234c9956d39aa"
+    },
+    {
+      "source": "docs/governance/fp-gov-002/evidence/prototypes/preview/generation-summary.json",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-002/evidence/prototypes/preview/generation-summary.json",
+      "replacements": 1,
+      "placeholder": "<REPO>",
+      "source_sha256": "241780391880d733f9e98ea85b87c08339399671eb98a25ac7b44045224236da",
+      "sanitized_sha256": "9af42a86ae07100edf15f3d7acf71f0b1216c721cc5034fcfe56f03f680a792d"
+    },
+    {
+      "source": "docs/governance/fp-gov-002/evidence/scripts/capture_previews.mjs",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-002/evidence/scripts/capture_previews.mjs",
+      "replacements": 1,
+      "placeholder": "<REPO>",
+      "source_sha256": "a6df56556590268a8a69d93ca8d76b3b8ad670a361d2d084b3c5d741159722ba",
+      "sanitized_sha256": "1c5e9e9525b2d044a41bcd996f4a072f9826e55fb5ef00ac92ce603bf75091dd"
+    },
+    {
+      "source": "docs/governance/fp-gov-002/evidence/scripts/prototype-axe.mjs",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-002/evidence/scripts/prototype-axe.mjs",
+      "replacements": 2,
+      "placeholder": "<REPO>",
+      "source_sha256": "84650f48234b4d86679dd917fd38ee7f9fe7b1e706dde60375f963841efe2339",
+      "sanitized_sha256": "b386a8581d152829c2beffe66ecc7cd51884930ce9a4d72e394de577abfaf470"
+    },
+    {
+      "source": "docs/governance/fp-gov-002a/01-BASELINE-AND-METHOD.md",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-002a/01-BASELINE-AND-METHOD.md",
+      "replacements": 1,
+      "placeholder": "<REPO>",
+      "source_sha256": "036969db192c95edf5f07fbef7258c393ef0849594977912b4dfa483924bda0d",
+      "sanitized_sha256": "61acff99465f76143ead763df1421989ce0c0f39f07c4744ef54305eb5398ffa"
+    },
+    {
+      "source": "docs/governance/fp-gov-002a/evidence/lab/Cargo.toml",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-002a/evidence/lab/Cargo.toml",
+      "replacements": 5,
+      "placeholder": "<REPO>",
+      "source_sha256": "7befb6fafc7e2b24b6ce09b6cd2a5c1843973b8edd9da2a97da05b7b10ebc0a4",
+      "sanitized_sha256": "2d6f0298addf0a33af8707ae716d3005a1666734fa7d85f9b89110b88fb98546"
+    },
+    {
+      "source": "docs/governance/fp-gov-002b/evidence/lab/Cargo.toml",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-002b/evidence/lab/Cargo.toml",
+      "replacements": 5,
+      "placeholder": "<REPO>",
+      "source_sha256": "7befb6fafc7e2b24b6ce09b6cd2a5c1843973b8edd9da2a97da05b7b10ebc0a4",
+      "sanitized_sha256": "2d6f0298addf0a33af8707ae716d3005a1666734fa7d85f9b89110b88fb98546"
+    },
+    {
+      "source": "docs/governance/fp-gov-003/00-BASELINE.md",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-003/00-BASELINE.md",
+      "replacements": 1,
+      "placeholder": "<REPO>",
+      "source_sha256": "42d9e05e1163bc368fd48a12d8a4bbe3ef4c5c18a2ef4e5da53f8b24bcd23375",
+      "sanitized_sha256": "37dc9e2c576d5971bb074d6a917f0ce13c828e48972c0429ade05795a4cd66dc"
+    },
+    {
+      "source": "docs/governance/fp-gov-003/12-PUBLICATION-AUDIT.md",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-003/12-PUBLICATION-AUDIT.md",
+      "replacements": 3,
+      "placeholder": "<REPO>",
+      "source_sha256": "c1c860d449e1b89a3ea8793c5e830768625ed047788d019f467b6e22a8bbb5f0",
+      "sanitized_sha256": "72c5ac3c8d3d1b7dd4aff1f67cc1fe4655e58bafb3478d432053cc6529720f29"
+    },
+    {
+      "source": "docs/governance/fp-gov-003/14-MASTER-REPORT.md",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-003/14-MASTER-REPORT.md",
+      "replacements": 1,
+      "placeholder": "<REPO>",
+      "source_sha256": "5cfa5c425a01d0bda734e0258e93078f22f491b9ab9d9dddacfb7618598bb1c3",
+      "sanitized_sha256": "83ca422b132ee36d67e68a417e6e7a3544750de39ce35a97b2bb5550d8d6440f"
+    },
+    {
+      "source": "docs/governance/fp-gov-003/evidence/logs/cargo-audit.log",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-003/evidence/logs/cargo-audit.log",
+      "replacements": 1,
+      "placeholder": "/home/<usuario>",
+      "source_sha256": "2e5b5c3c618d54e3cc1e246bf90383e614682a0c811251578b8c61d36c15186b",
+      "sanitized_sha256": "5db4403907353870952af7406535c645eaeac24784944b9195f66ef855ed676a"
+    },
+    {
+      "source": "docs/governance/fp-gov-003/evidence/logs/cargo-test.log",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-003/evidence/logs/cargo-test.log",
+      "replacements": 1,
+      "placeholder": "<REPO>",
+      "source_sha256": "c0d43fb45c370073e8d08755f0116b539017aecb887e1359aa34879029c13909",
+      "sanitized_sha256": "7ea6409fca0dec87db467e0e108c04154999487ed6bb003aab2305508b601916"
+    },
+    {
+      "source": "docs/governance/fp-gov-003/evidence/logs/clippy.log",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-003/evidence/logs/clippy.log",
+      "replacements": 1,
+      "placeholder": "<REPO>",
+      "source_sha256": "07f4fd2949094635f70b0331d59046503660de3b18a18f599379bb3f3384856a",
+      "sanitized_sha256": "c69aecc74c28df49a9b391eed7a9fde260cf6e1e553508657ae84564c26bf63e"
+    },
+    {
+      "source": "docs/governance/fp-gov-003a/evidence/coverage.lcov",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-003a/evidence/coverage.lcov",
+      "replacements": 29,
+      "placeholder": "<REPO>",
+      "source_sha256": "1f2dcc8c9eb5746a43ec06491b0aee52080229e05211a624a92a517f64e3b303",
+      "sanitized_sha256": "faa78d5b2a31d9c0956ba5df79a632b3b010cb4d542d447c7b3040ffbdbd75e3"
+    },
+    {
+      "source": "docs/governance/fp-gov-003a/evidence/logs/cargo-audit.log",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-003a/evidence/logs/cargo-audit.log",
+      "replacements": 1,
+      "placeholder": "/home/<usuario>",
+      "source_sha256": "2e5b5c3c618d54e3cc1e246bf90383e614682a0c811251578b8c61d36c15186b",
+      "sanitized_sha256": "5db4403907353870952af7406535c645eaeac24784944b9195f66ef855ed676a"
+    },
+    {
+      "source": "docs/governance/fp-gov-003b/evidence/coverage.lcov",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-003b/evidence/coverage.lcov",
+      "replacements": 34,
+      "placeholder": "<REPO>",
+      "source_sha256": "4b62a594ea59c38a9cb5bec33f539c0c7bd5e9150e748e654c82160b3cd87b07",
+      "sanitized_sha256": "a2cd5140d6db4549c6a8551faa6f1b45206cb338694bbe5c868693779a2ae500"
+    },
+    {
+      "source": "docs/governance/fp-gov-003b/evidence/logs/cargo-audit.log",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-003b/evidence/logs/cargo-audit.log",
+      "replacements": 1,
+      "placeholder": "/home/<usuario>",
+      "source_sha256": "2e5b5c3c618d54e3cc1e246bf90383e614682a0c811251578b8c61d36c15186b",
+      "sanitized_sha256": "5db4403907353870952af7406535c645eaeac24784944b9195f66ef855ed676a"
+    },
+    {
+      "source": "docs/governance/fp-gov-003b/evidence/logs/cargo-test.log",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-003b/evidence/logs/cargo-test.log",
+      "replacements": 3,
+      "placeholder": "<REPO>",
+      "source_sha256": "c1931c19570cd0dec16d913422ac2d7fd6072f8766dd6e3de544615f08a69272",
+      "sanitized_sha256": "66c522a0c5a612217b2dc0dd01c2b9da2abc409951d7832b51984cf611cc93d4"
+    },
+    {
+      "source": "docs/governance/fp-gov-003b/evidence/logs/clippy.log",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/fp-gov-003b/evidence/logs/clippy.log",
+      "replacements": 3,
+      "placeholder": "<REPO>",
+      "source_sha256": "3ee406d9cca9a26f7006ae377dc1eb985fbca84683760ff5e74920abbb328e1c",
+      "sanitized_sha256": "eda59fc5a051b1811b3d70c84bcd2b991745b94e8ba2c5c6d7e940fb877d2f8e"
+    },
+    {
+      "source": "docs/governance/phase-zero/00-inventario-inicial.md",
+      "sanitized": "docs/governance/fp-gov-003b/sanitized/docs/governance/phase-zero/00-inventario-inicial.md",
+      "replacements": 1,
+      "placeholder": "<REPO>",
+      "source_sha256": "da9e84bf75a8b5b6f5a42ddfb80c8347bfaef5d2fd70ac1e3bf698f2bcf03179",
+      "sanitized_sha256": "bc2cff2691f3ff8a44148d4e88aac7fffcdded8b2dd9aaca5dd310c58231de99"
+    }
+  ],
+  "total": 26
+}

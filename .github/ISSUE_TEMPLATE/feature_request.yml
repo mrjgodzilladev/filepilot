@@ -1,0 +1,33 @@
+name: Proposta de funcionalidade
+description: Ideia, melhoria de usabilidade ou de documentação
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema ou necessidade
+      description: Descreva a situação real, não só a solução que você imaginou
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+    validations:
+      required: true
+  - type: checkboxes
+    id: destructive
+    attributes:
+      label: Escopo
+      options:
+        - label: A proposta envolve mover, copiar, renomear, sobrescrever ou apagar arquivos reais
+        - label: A proposta é apenas de leitura, documentação ou usabilidade
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+  - type: markdown
+    attributes:
+      value: |
+        Propostas que habilitem operações destrutivas passam por revisão de invariantes,
+        testes e governança antes de qualquer implementação.

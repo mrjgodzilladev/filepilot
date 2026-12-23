@@ -1,0 +1,4 @@
+L2 original bytes = [99, 97, 102, 233, 45, 255, 46, 116, 120, 116]
+L2 JSON           = "caf�-�.txt"
+L2 roundtrip byte = [99, 97, 102, 239, 191, 189, 45, 239, 191, 189, 46, 116, 120, 116]
+L2 PERDA SILENCIOSA = true

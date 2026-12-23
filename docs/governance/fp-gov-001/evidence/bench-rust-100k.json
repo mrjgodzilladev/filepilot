@@ -1,0 +1,33 @@
+{
+  "environment": {
+    "cpus": 16,
+    "date": "unix:1797956889",
+    "kernel": "7.3.7-2-cachyos",
+    "shm_fs_dev": 28,
+    "work_fs_dev": 57
+  },
+  "runs": [
+    {
+      "cpu_ms": 2410.0,
+      "files": 100000,
+      "fixture_disk_mb": 390.69921875,
+      "hash_latency_ms": {
+        "p50": 0.008807,
+        "p95": 0.011091,
+        "p99": 0.019537
+      },
+      "io_read_bytes": 0.0,
+      "io_write_bytes": 0.0,
+      "reps": 1,
+      "rss_mb": 184.70703125,
+      "stages": {
+        "fs_ops_ms": null,
+        "hash_ms": 977.109332,
+        "inventory_ms": 141.501449,
+        "journal_ms": null,
+        "plan_ms": 275.85580799999997,
+        "recovery_ms": null
+      }
+    }
+  ]
+}

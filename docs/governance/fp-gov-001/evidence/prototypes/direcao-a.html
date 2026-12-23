@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FilePilot · protótipo A · mesa de trabalho</title>
+<link rel="stylesheet" href="prototypes.css">
+</head>
+<body>
+<header class="proto-header">
+  <h1>FilePilot <span class="sub">· protótipo A · mesa de trabalho</span></h1>
+  <p class="small muted">Dados fictícios. Nada é executado. Não é o design homologado.</p>
+</header>
+
+<nav class="state-nav" aria-label="Estados do protótipo A">
+  <button type="button" data-state="1">1 · Pasta autorizada</button>
+  <button type="button" data-state="2">2 · Inventário</button>
+  <button type="button" data-state="4">4 · Prévia</button>
+  <button type="button" data-state="6">6 · Conflitos</button>
+  <button type="button" data-state="8">8 · Confirmação</button>
+  <button type="button" data-state="9">9 · Histórico</button>
+  <button type="button" data-state="11">11 · Bloqueado</button>
+</nav>
+<p class="state-status" role="status" id="state-status">Estado inicial.</p>
+
+<main class="stage" id="stage">
+  <section data-state="1" aria-labelledby="a1-title">
+    <h2 id="a1-title">Escolha as pastas que o FilePilot pode ler</h2>
+    <p>Nada fora destas raízes será acessado. Você pode remover uma raiz a qualquer momento.</p>
+    <div class="workspace">
+      <div class="card" aria-label="Pastas sugeridas">
+        <h3>Pastas do usuário</h3>
+        <label class="field"><input type="checkbox" checked> ~/Downloads <span class="muted small">· 312 arquivos</span></label>
+        <label class="field"><input type="checkbox" checked> ~/Documentos <span class="muted small">· 1.204 arquivos</span></label>
+        <label class="field"><input type="checkbox"> ~/Projetos <span class="muted small">· 8.880 arquivos</span></label>
+        <label class="field"><input type="checkbox"> /mnt/hd-externo <span class="muted small">· desconectado</span></label>
+      </div>
+      <div class="card">
+        <h3>Antes de continuar</h3>
+        <p class="banner">~/Documentos parece sincronizada com OneDrive. O journal do FilePilot ficará fora dessa pasta, em disco local.</p>
+        <p class="small muted">O FilePilot só lê metadados nesta etapa. Nenhum arquivo é movido.</p>
+        <div class="actions">
+          <button class="primary" type="button">Continuar com 2 pastas</button>
+          <button class="secondary" type="button">Adicionar outra pasta…</button>
+        </div>
+      </div>
+      <aside class="card inspector" aria-label="Inspetor da raiz">
+        <h3>Raiz selecionada</h3>
+        <dl>
+          <dt>Caminho</dt><dd>~/Downloads</dd>
+          <dt>Volume</dt><dd>btrfs · local</dd>
+          <dt>Acesso</dt><dd>somente leitura nesta etapa</dd>
+          <dt>Exclusões</dt><dd>.git, node_modules, lixeira</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section data-state="2" aria-labelledby="a2-title" hidden>
+    <h2 id="a2-title">Inventário inicial</h2>
+    <p>Varredura somente leitura em andamento. Você pode cancelar sem consequência.</p>
+    <div class="workspace">
+      <nav class="card" aria-label="Pastas">
+        <h3>Raízes</h3>
+        <ul class="tree">
+          <li class="sel">Downloads <span class="muted small">(312)</span></li>
+          <li>Documentos <span class="muted small">(1.204)</span>
+            <ul><li>Financeiro</li><li>Jurídico</li><li>Relatórios</li></ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="card">
+        <h3>Varrendo Downloads…</h3>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="312" aria-valuenow="198" aria-label="Arquivos varridos"><span style="width:63%"></span></div>
+        <p class="small">198 de 312 arquivos · 0 erros · 2 incompletos detectados</p>
+        <div class="chips">
+          <span class="chip">212 PDF</span><span class="chip">41 imagens</span><span class="chip">33 compactados</span><span class="chip">26 outros</span>
+        </div>
+        <p class="banner info">Nada foi alterado. O inventário é apenas uma fotografia dos metadados.</p>
+        <div class="actions"><button class="secondary" type="button">Cancelar varredura</button><button class="primary" type="button">Ver sugestões de organização</button></div>
+      </div>
+      <aside class="card inspector" aria-label="Resumo">
+        <h3>Resumo</h3>
+        <dl><dt>Lidos</dt><dd>198</dd><dt>Ignorados</dt><dd>0</dd><dt>Incompletos</dt><dd>2</dd><dt>Sem permissão</dt><dd>0</dd><dt>Duração</dt><dd>1,8 s (fictício)</dd></dl>
+      </aside>
+    </div>
+  </section>
+
+  <section data-state="4" aria-labelledby="a4-title" hidden>
+    <h2 id="a4-title">Prévia do plano</h2>
+    <p>12 itens · 9 prontos · 2 conflitos · 1 inválido. <strong>Nada foi alterado.</strong></p>
+    <div class="workspace">
+      <nav class="card" aria-label="Pastas">
+        <h3>Raízes</h3>
+        <ul class="tree"><li class="sel">Downloads</li><li>Documentos</li></ul>
+        <h3>Filtros</h3>
+        <label class="field"><input type="checkbox" checked> prontos</label>
+        <label class="field"><input type="checkbox" checked> conflitos</label>
+        <label class="field"><input type="checkbox" checked> inválidos</label>
+      </nav>
+      <div class="card">
+        <table class="table">
+          <caption>Plano fictício · ordenado por destino</caption>
+          <thead><tr><th scope="col">Sel.</th><th scope="col">Origem</th><th scope="col">Destino</th><th scope="col">Situação</th><th scope="col">Regra</th><th scope="col">Por quê</th></tr></thead>
+          <tbody>
+            <tr aria-selected="true" tabindex="0"><td><input type="checkbox" checked aria-label="Selecionar contrato_cliente_a.pdf"></td><td>contrato_cliente_a.pdf</td><td>Documentos/Jurídico/</td><td><span class="badge ok">pronto</span></td><td>Contratos</td><td><button class="ghost" type="button">ver</button></td></tr>
+            <tr aria-selected="true" tabindex="0"><td><input type="checkbox" checked aria-label="Selecionar nota_fiscal_2026-12.pdf"></td><td>nota_fiscal_2026-12.pdf</td><td>Documentos/Financeiro/2026/</td><td><span class="badge ok">pronto</span></td><td>Notas fiscais</td><td><button class="ghost" type="button">ver</button></td></tr>
+            <tr aria-selected="true" tabindex="0"><td><input type="checkbox" checked aria-label="Selecionar logo-final.png"></td><td>logo-final.png</td><td>Projetos/Marca/Logos/</td><td><span class="badge warn">conflito</span></td><td>Design</td><td><button class="ghost" type="button">ver</button></td></tr>
+            <tr aria-selected="false" tabindex="0"><td><input type="checkbox" aria-label="Selecionar backup-old.tar.gz"></td><td>backup-old.tar.gz</td><td>Backups/2025/</td><td><span class="badge danger">inválido</span></td><td>Backups</td><td><button class="ghost" type="button">ver</button></td></tr>
+            <tr aria-selected="true" tabindex="0"><td><input type="checkbox" checked aria-label="Selecionar IMG_0421.jpg"></td><td>IMG_0421.jpg</td><td>Fotos/2026/</td><td><span class="badge ok">pronto</span></td><td>Fotos</td><td><button class="ghost" type="button">ver</button></td></tr>
+          </tbody>
+        </table>
+        <div class="actions"><button class="secondary" type="button">Selecionar só prontos</button><button class="primary" type="button">Revisar 9 selecionados…</button></div>
+      </div>
+      <aside class="card inspector" aria-label="Inspetor do item focado">
+        <h3>logo-final.png</h3>
+        <dl><dt>Tipo</dt><dd>PNG · 2,2 MB</dd><dt>Modificado</dt><dd>2026-12-10</dd><dt>Regra</dt><dd>Design (prio 10)</dd><dt>Destino</dt><dd>Projetos/Marca/Logos/</dd><dt>Situação</dt><dd><span class="badge warn">conflito</span></dd></dl>
+        <h3>Por que</h3>
+        <ul class="reasons"><li>nome casou com <code>*.png</code></li><li>extensão reconhecida</li><li>o destino já existe com conteúdo diferente</li><li>outra regra de mesma prioridade aponta para <code>Projetos/Marca/Exports/</code></li></ul>
+        <div class="actions"><button class="primary" type="button">Resolver conflito…</button></div>
+      </aside>
+    </div>
+  </section>
+
+  <section data-state="6" aria-labelledby="a6-title" hidden>
+    <h2 id="a6-title">Conflitos antes da execução</h2>
+    <p>Dois itens precisam de decisão. Nenhum será sobrescrito.</p>
+    <div class="card" role="group" aria-labelledby="c1">
+      <h3 id="c1">logo-final.png → Projetos/Marca/Logos/logo-final.png</h3>
+      <div class="diff">
+        <div class="box"><strong>Origem</strong><br>logo-final.png<br>2,2 MB · 2026-12-10<br><span class="muted small">hash a1b2…</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="box"><strong>Destino existente</strong><br>logo-final.png<br>1,9 MB · 2026-06-02<br><span class="muted small">hash c9d8…</span></div>
+      </div>
+      <fieldset><legend>Como proceder?</legend>
+        <label class="field"><input type="radio" name="c1" checked> Pular</label>
+        <label class="field"><input type="radio" name="c1"> Manter ambos (logo-final-2.png)</label>
+        <label class="field"><input type="radio" name="c1"> Escolher outro destino…</label>
+      </fieldset>
+      <p class="small muted">Substituir não é oferecido no MVP.</p>
+    </div>
+    <div class="card" style="margin-top:.8rem" role="group" aria-labelledby="c2">
+      <h3 id="c2">invoice_2026.pdf → Documentos/Financeiro/2026/invoice_2026.pdf</h3>
+      <p class="banner">Destino já existe. Conteúdo diferente confirmado por hash.</p>
+      <fieldset><legend>Como proceder?</legend>
+        <label class="field"><input type="radio" name="c2"> Pular</label>
+        <label class="field"><input type="radio" name="c2" checked> Manter ambos (invoice_2026-2.pdf)</label>
+      </fieldset>
+    </div>
+    <div class="actions"><button class="primary" type="button">Aplicar decisões e voltar à prévia</button></div>
+  </section>
+
+  <section data-state="8" aria-labelledby="a8-title" hidden>
+    <h2 id="a8-title">Confirmação</h2>
+    <div class="card modal-card">
+      <h2>Executar 9 movimentos?</h2>
+      <ul>
+        <li>9 arquivos serão movidos para 4 destinos.</li>
+        <li>2 conflitos ficam de fora até você resolvê-los.</li>
+        <li>Nenhum arquivo existente será sobrescrito.</li>
+        <li>Nenhum arquivo será excluído.</li>
+        <li>Cada item será registrado no journal e só poderá ser desfeito se ainda estiver íntegro.</li>
+      </ul>
+      <p class="banner info">Os arquivos que estão em download ou em uso serão pulados.</p>
+      <div class="actions"><button class="secondary" type="button">Voltar e revisar</button><button class="primary" type="button">Executar 9 movimentos</button></div>
+    </div>
+  </section>
+
+  <section data-state="9" aria-labelledby="a9-title" hidden>
+    <h2 id="a9-title">Histórico</h2>
+    <p>Tudo o que aconteceu, inclusive falhas e estados ambíguos. Nada é reescrito como sucesso.</p>
+    <div class="card">
+      <table class="table">
+        <caption>Últimas sessões (fictícias)</caption>
+        <thead><tr><th scope="col">Quando</th><th scope="col">Sessão</th><th scope="col">Itens</th><th scope="col">Estado</th><th scope="col">Ação</th></tr></thead>
+        <tbody>
+          <tr><td>14:02</td><td>Downloads · notas fiscais</td><td>287</td><td><span class="badge ok">concluída</span></td><td><button class="ghost" type="button">ver / desfazer</button></td></tr>
+          <tr><td>13:40</td><td>Projetos · marca</td><td>12</td><td><span class="badge info">desfeita</span></td><td><button class="ghost" type="button">ver</button></td></tr>
+          <tr><td>13:10</td><td>Fotos · 2026</td><td>8</td><td><span class="badge danger">1 falhou</span></td><td><button class="ghost" type="button">investigar</button></td></tr>
+          <tr><td>12:55</td><td>HD externo · documentos</td><td>3</td><td><span class="badge warn">requer revisão</span></td><td><button class="ghost" type="button">reconciliar</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="margin-top:.8rem" aria-labelledby="undo-detail">
+      <h3 id="undo-detail">Sessão de 14:02 · 287 itens</h3>
+      <div class="chips"><span class="chip">280 desfazíveis</span><span class="chip">5 destino modificado</span><span class="chip">2 origem recriada</span></div>
+      <p class="small">O desfazer será recusado item a item quando o destino tiver mudado ou a origem tiver sido recriada.</p>
+      <div class="actions"><button class="secondary" type="button">Desfazer os 280 elegíveis…</button></div>
+    </div>
+  </section>
+
+  <section data-state="11" aria-labelledby="a11-title" hidden>
+    <h2 id="a11-title">Estado bloqueado</h2>
+    <div class="banner danger" role="alert">
+      O journal não pôde ser aberto. Para proteger seus arquivos, movimentações estão bloqueadas até a revisão.
+    </div>
+    <div class="workspace">
+      <div class="card">
+        <h3>Operações pendentes</h3>
+        <table class="table">
+          <caption>Nada será alterado enquanto o journal estiver indisponível.</caption>
+          <thead><tr><th scope="col">Operação</th><th scope="col">Estado observado</th><th scope="col">Ação</th></tr></thead>
+          <tbody><tr><td>mover nota_fiscal_2026-12.pdf</td><td><span class="badge warn">publicado; origem ainda presente</span></td><td><button class="secondary" type="button" disabled>Resolver (bloqueado)</button></td></tr></tbody>
+        </table>
+        <p class="small muted">A origem e o destino serão mostrados com hashes antes de qualquer decisão. Nada será apagado automaticamente.</p>
+      </div>
+      <aside class="card inspector" aria-label="Diagnóstico">
+        <h3>Diagnóstico</h3>
+        <dl><dt>Journal</dt><dd>indisponível</dd><dt>Último backup</dt><dd>2026-12-22 12:00</dd><dt>Modo</dt><dd>somente leitura</dd></dl>
+        <div class="actions"><button class="secondary" type="button">Abrir pasta do journal</button><button class="secondary" type="button">Restaurar backup…</button></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<script>
+  const buttons = [...document.querySelectorAll(".state-nav button")];
+  const sections = [...document.querySelectorAll("#stage > section[data-state]")];
+  const status = document.getElementById("state-status");
+  function show(id) {
+    for (const section of sections) section.hidden = section.dataset.state !== id;
+    for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.state === id));
+    const label = buttons.find((b) => b.dataset.state === id)?.textContent ?? id;
+    status.textContent = `Exibindo: ${label}.`;
+  }
+  for (const button of buttons) button.addEventListener("click", () => show(button.dataset.state));
+  show("1");
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust:
+    name: Rust (fmt, clippy, testes, audit)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependências de sistema do Tauri v2 (Linux)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev \
+            librsvg2-dev libxdo-dev libssl-dev
+      - name: Toolchain
+        run: rustup toolchain install stable --profile minimal && rustup default stable && rustc -V
+      - uses: Swatinem/rust-cache@v2
+      - name: Formatação
+        run: cargo fmt --all -- --check
+      - name: Clippy (warnings são erros)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Testes
+        run: cargo test --workspace
+      - name: Auditoria de dependências (RustSec)
+        run: |
+          cargo install cargo-audit --locked
+          cargo audit
+      - name: Varredura de segredos e arquivos proibidos
+        run: tools/check-secrets.sh
+      - name: PoC Python (fixtures sintéticas)
+        run: PYTHONDONTWRITEBYTECODE=1 python3 fp_run.py run
+        working-directory: docs/governance/phase-zero/evidencias-poc
+      - name: SBOM e licenças reproduzíveis
+        run: |
+          python3 docs/governance/fp-gov-003a/evidence/scripts/generate_sbom.py
+          git diff --exit-code -- \
+            docs/governance/fp-gov-003a/evidence/sbom-fp-gov-003a.cdx.json \
+            docs/governance/fp-gov-003a/evidence/license-review.json
+
+  frontend:
+    name: Frontend (build, a11y)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+      - name: Instalar dependências
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Type checking (TypeScript)
+        run: npx tsc --noEmit
+      - name: Playwright + axe
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:a11y
+      - name: Cobertura de frontend (bytes JS executados)
+        run: node scripts/frontend-coverage.mjs --out coverage-frontend.json

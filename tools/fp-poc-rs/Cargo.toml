@@ -1,0 +1,21 @@
+[package]
+name = "fp-poc-rs"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+fp-core = { version = "0.1.0", path = "../../crates/fp-core" }
+fp-domain = { version = "0.1.0", path = "../../crates/fp-domain" }
+fp-fs = { version = "0.1.0", path = "../../crates/fp-fs" }
+fp-journal = { version = "0.1.0", path = "../../crates/fp-journal" }
+fp-sys = { version = "0.1.0", path = "../../crates/fp-sys" }
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+fp-core = { path = "../../crates/fp-core" }

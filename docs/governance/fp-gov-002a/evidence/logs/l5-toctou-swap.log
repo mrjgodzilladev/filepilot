@@ -1,0 +1,5 @@
+L5 origem verificada  = ino 156453
+L5 movido para destino= ino 156454 (conteúdo "IMPOSTOR-B")
+L5 original preservado= "ORIGINAL-A"
+L5 pós-checagem detectou = true
+L5 VEREDITO: RENAME_NOREPLACE impede sobrescrita, mas o objeto movido pode ser o impostor; detecção é só posterior

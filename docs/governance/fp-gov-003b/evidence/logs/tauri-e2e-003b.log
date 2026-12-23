@@ -1,0 +1,15 @@
+[sessao] bd6a5659-39e9-4b75-9638-b278aea896d9
+[1-raiz] fp-e2e-003b (#1)
+[2-progresso] Varredura #1: done · 7 entrada(s) · 0 erro(s) · 8 visitada(s)
+[3-snapshot] Raizfp-e2e-003b Entradas8 Arquivos5 Pastas3 Links0 Erros0 Truncadonão
+[4-pesquisa] Arquivos e pastas que casam com os filtros; 1 de 1 exibidos.Caminho relativoTipoTamanhoModificadoLinksdocs/relatorio.mdregular23 B23/12/2026, 16:33:281
+[5-inventario] Arquivos5 Bytes aparentes45 B Bytes únicos45 B Economia por hardlink0 B Extensões3
+[6-duplicatas] 1 grupo(s) · 2 arquivo(s) hasheados · recuperação potencial 3 B (estimativa; nada é apagado).
+[7-previa] ### Prévia do plano **NENHUMA ALTERAÇÃO FOI FEITA.** Esta é uma simulação de leitura sobre `raiz autorizada` → `mesma raiz`. | # | Status | Operação | Origem | Destino | Risco | Explicação | |---|---|---|---|---|---|---| | 1 | `Ok` | Move | docs/relatorio.md | organizados/relatorio.md | Low | nenhum conflito detectado | **Resumo:** 1 item(ns) · **1 apto(s)** · 0 bloqueado(s) · 0 exigem decisão humana. Espaço adicional estimado: 0 B (0). Itens de origem somam 23 B.
+[8-cancelamento] {"op_id": 2, "cancelled": true}
+[8-estado-final] cancelled
+[9-erro-operacao] {"ok": false, "error": {"code": "OPERATION_NOT_FOUND", "message": "operação 9999 não encontrada (finalizada e podada?)"}, "js_type": "object"}
+[9-erro-payload] {"ok": false, "error": "invalid args `request` for command `preview_plan`: travessia com '..' não é permitida: ../fora", "js_type": "string"}
+[10-delete-sessao] {"value": null}
+[10-app-encerrado] True
+[FIM] fluxo completo

@@ -1,0 +1,2322 @@
+{
+  "note": "auditoria automática por padrão de caminho; não substitui revisão visual de binários",
+  "total": 462,
+  "counts": {
+    "PUBLIC SAFE": 332,
+    "PUBLIC AFTER SANITIZATION": 22,
+    "REVIEW REQUIRED": 102,
+    "PRIVATE ONLY": 6
+  },
+  "files": [
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": ".gitignore",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "BUILDING.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "Cargo.lock",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "Cargo.toml",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "LICENSE",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "NOTICE",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "README.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "ROADMAP.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "SECURITY.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/index.html",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/package-lock.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/playwright.config.ts",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/shots.mjs",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "apps/desktop/src/App.svelte",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src/app.css",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src/lib/ConflictDialog.svelte",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src/lib/FileTable.svelte",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src/lib/FolderTree.svelte",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src/lib/Inspector.svelte",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src/lib/VirtualList.svelte",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src/lib/WorkspacePanel.svelte",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src/lib/data.ts",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src/main.ts",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src-tauri/Cargo.toml",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src-tauri/build.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src-tauri/capabilities/default.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src-tauri/gen/schemas/acl-manifests.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src-tauri/gen/schemas/capabilities.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src-tauri/gen/schemas/desktop-schema.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src-tauri/gen/schemas/linux-schema.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src-tauri/icons/icon.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "apps/desktop/src-tauri/src/lib.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src-tauri/src/main.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src-tauri/src/workspace.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/src-tauri/tauri.conf.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/svelte.config.js",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/tests/a11y.spec.ts",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/tests/ipc-mock.spec.ts",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/tsconfig.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "apps/desktop/vite.config.ts",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-core/Cargo.toml",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-core/src/duplicates.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-core/src/error.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-core/src/lib.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-core/src/planner.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-core/src/query.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-core/src/report.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-core/src/scanner.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-core/src/validation.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-domain/Cargo.toml",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-domain/src/error.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-domain/src/identity.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-domain/src/lib.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-domain/src/path.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-domain/src/plan.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-domain/src/rule.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-domain/src/state.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-fs/Cargo.toml",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-fs/src/error.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-fs/src/hash.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-fs/src/identity.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-fs/src/lib.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-fs/src/rename.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-fs/src/resolve.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-fs/src/root.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-fs/src/sync.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-fs/src/volume.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-journal/Cargo.toml",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-journal/src/error.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-journal/src/journal.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-journal/src/lib.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-journal/src/model.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-journal/src/recovery.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-sys/Cargo.toml",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-sys/src/lib.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "crates/fp-sys/src/linux.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/00-BASELINE-AUDIT.md",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/01-OWNER-DECISIONS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/02-PLATFORM-SPIKE.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/03-ACCESSIBILITY-REPORT.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/04-ARCHITECTURE.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/05-FILESYSTEM-SAFETY.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/06-JOURNAL-STATE-MACHINE.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/07-RECOVERY-PROTOCOL.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/08-THREAT-MODEL.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/09-IPC-SECURITY.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/10-REGRESSION-MATRIX.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/11-FAULT-INJECTION.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/12-BENCHMARKS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/13-DESIGN-PROTOTYPES.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/14-NAMING-SHORTLIST.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/15-USER-RESEARCH-PLAN.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/16-DEPENDENCY-AUDIT.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/17-REPRODUCIBILITY.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/18-COUNCIL-REVIEW.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/19-CHANGE-INVENTORY.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/20-MASTER-REPORT.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/baseline.sha256",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/bench-rust-100k.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/bench-rust.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/manifest-final.sha256",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/prototypes/axe-prototypes.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/prototypes/direcao-a.html",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/prototypes/modo-b.html",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/prototypes/prototypes.css",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/prototypes/screenshots/direcao-a-1.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/prototypes/screenshots/direcao-a-11.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/prototypes/screenshots/direcao-a-2.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/prototypes/screenshots/direcao-a-4.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/prototypes/screenshots/direcao-a-6.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/prototypes/screenshots/direcao-a-8.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/prototypes/screenshots/direcao-a-9.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/prototypes/screenshots/modo-b-10.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/prototypes/screenshots/modo-b-3.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/prototypes/screenshots/modo-b-4.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/prototypes/screenshots/modo-b-5.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/prototypes/screenshots/modo-b-6.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/prototypes/screenshots/modo-b-7.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/python-poc-rerun.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/scripts/atspi_actions.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/scripts/atspi_dump.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/scripts/gtk4_a11y_min.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/scripts/qt_a11y_min.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/scripts/webkit_a11y_min.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/spike-atspi-actions.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-001/evidence/spike-atspi-tree.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/00-EXECUTIVE-SUMMARY.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/01-OPERATION-CHARTER.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/02-BASELINE-RECOVERY.md",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/03-DECISION-REGISTER.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/04-FOUNDATION-AUDIT.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/05-ARCHITECTURE-REVIEW.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/06-SECURITY-THREAT-MODEL.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/07-SECURITY-FINDINGS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/08-FILESYSTEM-INVARIANTS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/09-JOURNAL-INVESTIGATION.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/10-RECOVERY-VALIDATION.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/11-PERFORMANCE-BENCHMARKS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/12-MEMORY-AND-STREAMING.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/13-ACCESSIBILITY-AUDIT.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/14-STACK-COMPARISON.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/15-ORCA-HUMAN-PROTOCOL.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/16-MARKET-AND-COMPETITORS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/17-PRODUCT-DISCOVERY.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/18-USER-RESEARCH-PROTOCOL.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/19-NAMING-EXPLORATION.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/20-DESIGN-DIRECTIONS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/21-PROTOTYPE-EVALUATION.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/22-TRUST-AND-SAFETY-UX.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/23-SIMULATION-RESULTS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/24-LICENSE-AND-SBOM.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/25-COUNCIL-V1.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/26-COUNCIL-V2.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/27-COUNCIL-V3.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/28-COUNCIL-V4.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/29-CROSS-DELIBERATION.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/30-DECISION-MATRIX.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/31-RISK-REGISTER.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/32-GATE-STATUS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/33-M1-RECOMMENDATION.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/34-HUMAN-HOMOLOGATION-PACKET.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/35-FINAL-REPORT.md",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/36-ARTIFACT-INDEX.md",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/FP-GOV-002-EVIDENCE.zip",
+      "class": "REVIEW REQUIRED",
+      "reason": "pacote pode conter cópias não sanitizadas"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/FP-GOV-002-VISUAL-PREVIEWS.zip",
+      "class": "REVIEW REQUIRED",
+      "reason": "pacote pode conter cópias não sanitizadas"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/PACKAGE-HASHES.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/axe-preview-results.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/axe-prototypes-rerun.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/benchmarks/bench-rust-gov002-large.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/benchmarks/bench-rust-gov002.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/logs/atspi-qt-compare.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/logs/cargo-test-baseline.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/logs/cargo-test-final.log",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/logs/clippy-baseline.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/logs/clippy-final.log",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/logs/fmt-baseline.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/logs/fmt-final.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/logs/orca-speech-qt.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/logs/orca-speech-tauri.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/logs/playwright-rerun.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/logs/python-poc-rerun.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/manifests/baseline-inherited.sha256",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/manifests/fp-gov-002-manifest.sha256",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/naming-checks.tsv",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/prototypes/preview/d1.html",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/prototypes/preview/d2.html",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/prototypes/preview/d3.html",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/prototypes/preview/generation-summary.json",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/prototypes/preview/index.html",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/sbom/sbom-npm.cdx.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/sbom/sbom-rust.cdx.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/contact-sheet.html",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/contact-sheet.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-01-welcome.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-02-workspace.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-03-empty.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-04-scan.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-05-scan-result.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-06-dirs.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-07-table.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-08-rules.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-09-rule-invalid.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-10-preview.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-11-diff.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-12-explain.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-13-conflict.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-14-blocked.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-15-history.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-16-settings.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-17-error.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d1-18-recovery.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-01-welcome.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-02-workspace.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-03-empty.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-04-scan.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-05-scan-result.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-06-dirs.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-07-table.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-08-rules.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-09-rule-invalid.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-10-preview.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-11-diff.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-12-explain.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-13-conflict.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-14-blocked.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-15-history.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-16-settings.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-17-error.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d2-18-recovery.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-01-welcome.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-02-workspace.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-03-empty.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-04-scan.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-05-scan-result.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-06-dirs.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-07-table.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-08-rules.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-09-rule-invalid.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-10-preview.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-11-diff.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-12-explain.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-13-conflict.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-14-blocked.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-15-history.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-16-settings.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-17-error.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/previews/d3-18-recovery.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/prototypes-rerun/direcao-a-1.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/prototypes-rerun/direcao-a-11.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/prototypes-rerun/direcao-a-2.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/prototypes-rerun/direcao-a-4.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/prototypes-rerun/direcao-a-6.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/prototypes-rerun/direcao-a-8.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/prototypes-rerun/direcao-a-9.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/prototypes-rerun/modo-b-10.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/prototypes-rerun/modo-b-3.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/prototypes-rerun/modo-b-4.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/prototypes-rerun/modo-b-5.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/prototypes-rerun/modo-b-6.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/screenshots/prototypes-rerun/modo-b-7.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/scripts/capture_previews.mjs",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/scripts/generate_previews.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/scripts/naming_checks.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/scripts/orca_focus.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/scripts/orca_focus_qt.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/scripts/package_evidence.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/scripts/prototype-axe.mjs",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-002/evidence/scripts/qt_a11y_compare.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/00-EXECUTIVE-SUMMARY.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/01-BASELINE-AND-METHOD.md",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/02-AUD-REASSESSMENT.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/03-ADVERSARIAL-EXPERIMENTS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/04-JOURNAL-AND-PERFORMANCE.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/05-STACK-AND-ACCESSIBILITY.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/06-PRODUCT-AND-NAMING.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/07-VISUAL-COMPARISON.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/08-STRATEGY-AND-COUNCILS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/09-C1-C6-AND-M1-READINESS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/10-GATES-AND-RISKS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/11-FINAL-REPORT.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/README.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/evidence/lab/Cargo.toml",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/evidence/lab/src/main.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/evidence/logs/bench-rerun-10k-100k.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/evidence/logs/dom-structure-54.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/evidence/logs/l1-storage-bytes.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/evidence/logs/l10-reader-blocked-checkpoint.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/evidence/logs/l2-nonutf8-json.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/evidence/logs/l3-backup-nonutf8.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/evidence/logs/l4-orphan-claim.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/evidence/logs/l5-toctou-swap.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/evidence/logs/l6-casefold-gap.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/evidence/logs/l7-journal-scale.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/evidence/logs/l8-rlimit-128.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/evidence/logs/l8-rlimit-256.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/evidence/logs/l8-rlimit-64.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/evidence/logs/l9-dst-race-state.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002a/evidence/manifest-fp-gov-002a.sha256",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/00-EXECUTIVE-SUMMARY.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/01-FINDINGS-MATRIX.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/02-REMEDIATION.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/03-TOCTOU.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/04-JOURNAL-WAL-AND-BENCHMARKS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/05-D4-UNIFIED-WORKSPACE.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/06-COUNCILS-V1-V4.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/07-C1-C6-AND-HUMAN-PROCEDURES.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/08-GATES-AND-FINAL-REPORT.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/README.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/axe-d4-results.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/lab/Cargo.toml",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/lab/src/main.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/manifest-fp-gov-002b.sha256",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/preview/d4.html",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/preview/index.html",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-01-welcome.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-02-workspace.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-03-empty.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-04-scan.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-05-scan-result.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-06-dirs.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-07-table.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-08-rules.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-09-rule-invalid.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-10-preview.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-11-diff.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-12-explain.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-13-conflict.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-14-blocked.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-15-history.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-16-settings.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-17-error.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/screenshots/d4-18-recovery.png",
+      "class": "REVIEW REQUIRED",
+      "reason": "binário visual: metadados/OCR não auditados"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/scripts/capture_d4.cjs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-002b/evidence/scripts/generate_d4.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/00-BASELINE.md",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/01-RESEARCH.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/02-ARCHITECTURE.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/03-THREAT-MODEL.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/04-REQUIREMENTS-MATRIX.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/05-OPERATIONS-MATRIX.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/06-INVARIANTS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/07-TEST-RESULTS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/08-SIMULATIONS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/09-BENCHMARKS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/10-IPC-AUDIT.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/11-RESIDUAL-RISKS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/12-PUBLICATION-AUDIT.md",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/13-BACKLOG.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/14-MASTER-REPORT.md",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/15-COUNCILS-V1-V4.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/evidence/bench-readonly-100k.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/evidence/bench-readonly.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/evidence/logs/cargo-audit.log",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/evidence/logs/cargo-test.log",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/evidence/logs/clippy.log",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/evidence/logs/fmt.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/evidence/logs/frontend-build.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/evidence/logs/manifest-002.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/evidence/logs/manifest-002a.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/evidence/logs/npm-audit.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/evidence/logs/playwright.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/evidence/logs/python-poc.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/evidence/manifest-fp-gov-003.sha256",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003/evidence/project-manifest-end.sha256",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/00-BASELINE.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/01-REQUIREMENTS-MATRIX.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/02-EXPOSURE-AUDIT.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/03-SANITIZATION-REPORT.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/04-LICENSE-INVENTORY.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/05-SBOM.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/06-IPC-REPORT.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/07-TEST-RESULTS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/08-COVERAGE.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/09-BENCHMARKS.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/10-UNICODE.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/11-C1-C6-STATE.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/12-GIT-REPORT.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/13-PUBLICATION-PLAN.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/14-BACKLOG-003A.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/15-COUNCILS-V1-V4.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/16-MASTER-REPORT.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/bench-50k-200k.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/bench-shapes.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/coverage-report.txt",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/coverage.lcov",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/exposure-classification.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/license-review.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/logs/cargo-audit.log",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/logs/cargo-test.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/logs/clippy.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/logs/fmt.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/logs/frontend-build.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/logs/npm-audit.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/logs/playwright.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/logs/python-poc.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/logs/tsc.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/sbom-fp-gov-003a.cdx.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/scripts/generate_sbom.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/scripts/sanitize_exposure.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/fp-gov-003a/evidence/tauri-e2e-transcript.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/00-inventario-inicial.md",
+      "class": "PUBLIC AFTER SANITIZATION",
+      "reason": "texto com caminho local; cópia sanitizada gerada"
+    },
+    {
+      "path": "docs/governance/phase-zero/01-pesquisa-competitiva.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/02-reclamacoes-e-oportunidades.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/03-naming.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/04-prd.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/05-personas-e-jornadas.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/06-matriz-funcionalidades.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/07-escopo-mvp.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/08-modelo-dominio.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/09-adrs/ADR-0001-linguagem-e-stack.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/09-adrs/ADR-0002-estrategia-operacoes-fs.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/09-adrs/ADR-0003-persistencia-sqlite.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/09-adrs/ADR-0004-identidade-de-arquivo.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/09-adrs/ADR-0005-cross-filesystem.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/09-adrs/ADR-0006-licenca.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/09-adrs/ADR-0007-nome-e-codinome.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/10-threat-model.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/11-matriz-casos-extremos.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/12-relatorio-poc.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/13-estrategia-testes.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/14-direcoes-visuais.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/15-avaliacao-v1-v4.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/16-roadmap.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/17-registro-riscos.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/18-rastreabilidade.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/19-relatorio-mestre.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/README.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/evidencias-poc/README.md",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/evidencias-poc/__pycache__/fp_engine.cpython-314.pyc",
+      "class": "PRIVATE ONLY",
+      "reason": "binário com caminho local"
+    },
+    {
+      "path": "docs/governance/phase-zero/evidencias-poc/__pycache__/fp_fs.cpython-314.pyc",
+      "class": "PRIVATE ONLY",
+      "reason": "binário com caminho local"
+    },
+    {
+      "path": "docs/governance/phase-zero/evidencias-poc/__pycache__/fp_harness.cpython-314.pyc",
+      "class": "PRIVATE ONLY",
+      "reason": "binário com caminho local"
+    },
+    {
+      "path": "docs/governance/phase-zero/evidencias-poc/__pycache__/fp_journal.cpython-314.pyc",
+      "class": "PRIVATE ONLY",
+      "reason": "binário com caminho local"
+    },
+    {
+      "path": "docs/governance/phase-zero/evidencias-poc/__pycache__/fp_scenarios_core.cpython-314.pyc",
+      "class": "PRIVATE ONLY",
+      "reason": "binário com caminho local"
+    },
+    {
+      "path": "docs/governance/phase-zero/evidencias-poc/__pycache__/fp_scenarios_ext.cpython-314.pyc",
+      "class": "PRIVATE ONLY",
+      "reason": "binário com caminho local"
+    },
+    {
+      "path": "docs/governance/phase-zero/evidencias-poc/fp_engine.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/evidencias-poc/fp_fs.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/evidencias-poc/fp_harness.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/evidencias-poc/fp_journal.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/evidencias-poc/fp_run.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/evidencias-poc/fp_scenarios_core.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/evidencias-poc/fp_scenarios_ext.py",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/evidencias-poc/results.json",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "docs/governance/phase-zero/evidencias-poc/run.log",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "tools/fp-poc-rs/Cargo.toml",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "tools/fp-poc-rs/src/bin/fp-bench-shapes.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "tools/fp-poc-rs/src/bin/fp-bench.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "tools/fp-poc-rs/src/executor.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "tools/fp-poc-rs/src/fixture.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "tools/fp-poc-rs/src/lib.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "tools/fp-poc-rs/src/main.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "tools/fp-poc-rs/src/probe.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "tools/fp-poc-rs/tests/fp_gov_003.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    },
+    {
+      "path": "tools/fp-poc-rs/tests/m0_matrix.rs",
+      "class": "PUBLIC SAFE",
+      "reason": "nenhum caminho local detectado"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+Filename                                    Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+apps/desktop/src-tauri/src/lib.rs               145                40    72.41%          22                12    45.45%         131                77    41.22%           0                 0         -
+apps/desktop/src-tauri/src/main.rs                3                 3     0.00%           1                 1     0.00%           3                 3     0.00%           0                 0         -
+apps/desktop/src-tauri/src/workspace.rs         908                99    89.10%          94                18    80.85%         834                90    89.21%           0                 0         -
+crates/fp-core/src/duplicates.rs                344                 0   100.00%          23                 0   100.00%         258                 0   100.00%           0                 0         -
+crates/fp-core/src/planner.rs                   614                36    94.14%          54                 1    98.15%         595                39    93.45%           0                 0         -
+crates/fp-core/src/query.rs                     526                34    93.54%          54                 3    94.44%         392                28    92.86%           0                 0         -
+crates/fp-core/src/report.rs                    317                 8    97.48%          16                 0   100.00%         207                 5    97.58%           0                 0         -
+crates/fp-core/src/scanner.rs                   378                39    89.68%          30                 0   100.00%         328                33    89.94%           0                 0         -
+crates/fp-core/src/validation.rs                 97                 3    96.91%          13                 0   100.00%          83                 3    96.39%           0                 0         -
+crates/fp-domain/src/identity.rs                101                 4    96.04%          10                 1    90.00%          72                 4    94.44%           0                 0         -
+crates/fp-domain/src/path.rs                    219                22    89.95%          27                 2    92.59%         177                18    89.83%           0                 0         -
+crates/fp-domain/src/plan.rs                     16                 2    87.50%           3                 0   100.00%          15                 1    93.33%           0                 0         -
+crates/fp-domain/src/rule.rs                    196                15    92.35%          21                 0   100.00%         223                22    90.13%           0                 0         -
+crates/fp-domain/src/state.rs                    89                 7    92.13%           9                 0   100.00%          72                 9    87.50%           0                 0         -
+crates/fp-fs/src/hash.rs                         21                 3    85.71%           1                 0   100.00%          17                 0   100.00%           0                 0         -
+crates/fp-fs/src/identity.rs                    117                12    89.74%          10                 0   100.00%          99                 7    92.93%           0                 0         -
+crates/fp-fs/src/rename.rs                       10                 1    90.00%           1                 0   100.00%          17                 1    94.12%           0                 0         -
+crates/fp-fs/src/resolve.rs                      42                11    73.81%           2                 0   100.00%          42                 6    85.71%           0                 0         -
+crates/fp-fs/src/root.rs                         28                 2    92.86%           6                 0   100.00%          38                 0   100.00%           0                 0         -
+crates/fp-fs/src/sync.rs                         10                 2    80.00%           1                 0   100.00%          10                 0   100.00%           0                 0         -
+crates/fp-fs/src/volume.rs                      161                19    88.20%          16                 1    93.75%         126                13    89.68%           0                 0         -
+crates/fp-journal/src/journal.rs               1097               157    85.69%          85                 8    90.59%         866                62    92.84%           0                 0         -
+crates/fp-journal/src/recovery.rs               174                14    91.95%          22                 2    90.91%         200                23    88.50%           0                 0         -
+crates/fp-sys/src/linux.rs                      132                34    74.24%          15                 3    80.00%         133                20    84.96%           0                 0         -
+tools/fp-poc-rs/src/bin/fp-bench.rs             574               574     0.00%          58                58     0.00%         460               460     0.00%           0                 0         -
+tools/fp-poc-rs/src/executor.rs                 305                72    76.39%          10                 1    90.00%         220                17    92.27%           0                 0         -
+tools/fp-poc-rs/src/fixture.rs                   90                 9    90.00%          16                 1    93.75%          84                 9    89.29%           0                 0         -
+tools/fp-poc-rs/src/main.rs                     123               123     0.00%          12                12     0.00%          84                84     0.00%           0                 0         -
+tools/fp-poc-rs/src/probe.rs                     19                 5    73.68%           1                 0   100.00%          13                 3    76.92%           0                 0         -
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+TOTAL                                          6856              1350    80.31%         633               124    80.41%        5799              1037    82.12%           0                 0         -

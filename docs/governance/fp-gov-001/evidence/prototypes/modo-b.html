@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FilePilot · modo B · fila de revisão</title>
+<link rel="stylesheet" href="prototypes.css">
+</head>
+<body>
+<header class="proto-header">
+  <h1>FilePilot <span class="sub">· modo B · fila de revisão</span></h1>
+  <p class="small muted">Dados fictícios. Nada é executado. Não é o design homologado.</p>
+</header>
+
+<nav class="state-nav" aria-label="Estados do protótipo B">
+  <button type="button" data-state="3">3 · Sugestões</button>
+  <button type="button" data-state="4">4 · Prévia (uma por vez)</button>
+  <button type="button" data-state="5">5 · Motivos</button>
+  <button type="button" data-state="6">6 · Conflito</button>
+  <button type="button" data-state="7">7 · Revisão de lote</button>
+  <button type="button" data-state="10">10 · Recovery</button>
+</nav>
+<p class="state-status" role="status" id="state-status">Estado inicial.</p>
+
+<main class="stage" id="stage">
+  <section data-state="3" aria-labelledby="b3-title">
+    <h2 id="b3-title">Sugestões de organização</h2>
+    <p>A partir do inventário fictício, o FilePilot propôs regras. Aceite, ajuste ou ignore — nada roda ainda.</p>
+    <div class="queue">
+      <article class="card" aria-labelledby="r1">
+        <h3 id="r1">Notas fiscais → Documentos/Financeiro/{ano}/</h3>
+        <p class="small muted">Casou 34 arquivos · condição: PDF e nome contém "nota fiscal" ou "invoice" · antes de mover, confere se o destino existe.</p>
+        <div class="actions"><button class="primary" type="button">Aceitar regra</button><button class="secondary" type="button">Ajustar condições</button><button class="ghost" type="button">Ignorar</button></div>
+      </article>
+      <article class="card" style="margin-top:.8rem" aria-labelledby="r2">
+        <h3 id="r2">Projetos de design → Projetos/{cliente}/{tipo}/</h3>
+        <p class="small muted">Casou 128 arquivos · PSD, PNG, WOFF2 · dois destinos possíveis para o mesmo arquivo (conflito de prioridade).</p>
+        <div class="actions"><button class="primary" type="button">Aceitar regra</button><button class="secondary" type="button">Ajustar prioridade</button><button class="ghost" type="button">Ignorar</button></div>
+      </article>
+      <article class="card" style="margin-top:.8rem" aria-labelledby="r3">
+        <h3 id="r3">Arquivos compactados → Arquivos/</h3>
+        <p class="small muted">Casou 12 arquivos · ZIP, TAR.GZ · nenhum conflito.</p>
+        <div class="actions"><button class="primary" type="button">Aceitar regra</button><button class="ghost" type="button">Ignorar</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section data-state="4" aria-labelledby="b4-title" hidden>
+    <div class="queue">
+      <p class="step">Prévia · item 3 de 12</p>
+      <h2 id="b4-title">Nota fiscal de dezembro</h2>
+      <div class="card">
+        <div class="diff">
+          <div class="box"><strong>Origem</strong><br>nota_fiscal_2026-12.pdf<br>91 KB · 2026-12-20<br><span class="muted small">hash 4f2a…</span></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="box"><strong>Destino</strong><br>Documentos/Financeiro/2026/<br><span class="muted small">pasta ainda não existe (será criada)</span></div>
+        </div>
+        <h3>Por que este arquivo foi escolhido</h3>
+        <ul class="reasons"><li>extensão <code>.pdf</code> e tipo real PDF</li><li>nome contém "nota fiscal"</li><li>regra <strong>Notas fiscais</strong> (prioridade 20) venceu <strong>PDFs</strong> (10)</li><li>destino não existe e não conflita</li></ul>
+        <p class="banner info">Recuperação: este item poderá ser desfeito se o destino não for modificado.</p>
+        <div class="actions"><button class="secondary" type="button">Pular</button><button class="primary" type="button">Aprovar e avançar</button><button class="ghost" type="button">Ver todos os motivos</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-state="5" aria-labelledby="b5-title" hidden>
+    <div class="queue">
+      <p class="step">Motivos · 1 arquivo</p>
+      <h2 id="b5-title">logo-final.png</h2>
+      <div class="card">
+        <h3>Decisão proposta</h3>
+        <p>Mover para <strong>Projetos/Marca/Logos/</strong> · <span class="badge warn">conflito</span></p>
+        <h3>Regras que casaram</h3>
+        <table class="table">
+          <caption>Ordenadas por prioridade</caption>
+          <thead><tr><th scope="col">Prioridade</th><th scope="col">Regra</th><th scope="col">Destino</th><th scope="col">Situação</th></tr></thead>
+          <tbody>
+            <tr><td>10</td><td>Design</td><td>Projetos/Marca/Logos/</td><td><span class="badge warn">empate</span></td></tr>
+            <tr><td>10</td><td>Exports</td><td>Projetos/Marca/Exports/</td><td><span class="badge warn">empate</span></td></tr>
+            <tr><td>5</td><td>Imagens</td><td>Imagens/</td><td><span class="badge ok">perdeu</span></td></tr>
+          </tbody>
+        </table>
+        <h3>Checagens de segurança</h3>
+        <ul class="reasons"><li>o destino existe com conteúdo diferente · <span class="badge warn">conflito</span></li><li>não é symlink · ok</li><li>não é hardlink de outro nome · ok</li><li>não está em download · ok</li></ul>
+        <div class="actions"><button class="secondary" type="button">Voltar</button><button class="primary" type="button">Resolver conflito</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-state="6" aria-labelledby="b6-title" hidden>
+    <div class="queue">
+      <p class="step">Conflito · 1 de 2</p>
+      <h2 id="b6-title">O destino já existe</h2>
+      <div class="card">
+        <div class="diff">
+          <div class="box"><strong>Origem</strong><br>logo-final.png<br>2,2 MB · 2026-12-10</div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="box"><strong>Destino existente</strong><br>logo-final.png<br>1,9 MB · 2026-06-02</div>
+        </div>
+        <fieldset><legend>Como proceder?</legend>
+          <label class="field"><input type="radio" name="rb" checked> Pular este arquivo</label>
+          <label class="field"><input type="radio" name="rb"> Manter ambos (sufixo numérico)</label>
+          <label class="field"><input type="radio" name="rb"> Escolher outro destino…</label>
+        </fieldset>
+        <p class="banner">Substituir o existente não é oferecido no MVP.</p>
+        <div class="actions"><button class="secondary" type="button">Cancelar</button><button class="primary" type="button">Confirmar decisão</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-state="7" aria-labelledby="b7-title" hidden>
+    <div class="queue">
+      <p class="step">Revisão de lote</p>
+      <h2 id="b7-title">Você aprovou 12 de 287</h2>
+      <div class="card">
+        <div class="chips"><span class="chip">12 aprovados</span><span class="chip">2 conflitos pendentes</span><span class="chip">1 inválido</span><span class="chip">272 não revisados</span></div>
+        <p>Executar agora moveria apenas os aprovados. Os pendentes ficam no plano para depois.</p>
+        <p class="banner">Aprovar os restantes sem revisão é possível, mas cada item continuará registrado e recuperável apenas se verificável.</p>
+        <div class="actions">
+          <button class="primary" type="button">Executar 12 aprovados…</button>
+          <button class="secondary" type="button">Revisar pendentes</button>
+          <button class="ghost" type="button">Aprovar todos os 272 restantes…</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-state="10" aria-labelledby="b10-title" hidden>
+    <div class="queue">
+      <p class="step">Recuperação necessária</p>
+      <h2 id="b10-title">Uma operação ficou no meio do caminho</h2>
+      <div class="card">
+        <p class="banner danger">O FilePilot foi encerrado durante um movimento entre pastas. Nada será apagado automaticamente.</p>
+        <h3>Evidência observada</h3>
+        <table class="table">
+          <thead><tr><th scope="col">Ponta</th><th scope="col">Existe?</th><th scope="col">Tamanho</th><th scope="col">Hash</th></tr></thead>
+          <tbody>
+            <tr><td>Origem · Downloads/relatorio.pdf</td><td>sim</td><td>2,1 MB</td><td>4f2a…</td></tr>
+            <tr><td>Destino · Documentos/Relatórios/relatorio.pdf</td><td>sim</td><td>2,1 MB</td><td>4f2a…</td></tr>
+          </tbody>
+        </table>
+        <p>As duas cópias existem e são idênticas. Escolher uma para manter remove a outra apenas com a sua confirmação.</p>
+        <fieldset><legend>O que fazer?</legend>
+          <label class="field"><input type="radio" name="rec" checked> Manter as duas e investigar depois</label>
+          <label class="field"><input type="radio" name="rec"> Manter o destino e remover a origem (confirmação explícita)</label>
+          <label class="field"><input type="radio" name="rec"> Manter a origem e remover o destino (confirmação explícita)</label>
+        </fieldset>
+        <div class="actions"><button class="primary" type="button">Registrar decisão</button><button class="secondary" type="button">Abrir pasta das duas cópias</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const buttons = [...document.querySelectorAll(".state-nav button")];
+  const sections = [...document.querySelectorAll("#stage > section[data-state]")];
+  const status = document.getElementById("state-status");
+  function show(id) {
+    for (const section of sections) section.hidden = section.dataset.state !== id;
+    for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.state === id));
+    const label = buttons.find((b) => b.dataset.state === id)?.textContent ?? id;
+    status.textContent = `Exibindo: ${label}.`;
+  }
+  for (const button of buttons) button.addEventListener("click", () => show(button.dataset.state));
+  show("3");
+</script>
+</body>
+</html>

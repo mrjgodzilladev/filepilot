@@ -1,0 +1,56 @@
+/tmp/opencode/atspi_actions.py:71: DeprecationWarning: Atspi.Action.get_action_name is deprecated
+  print("action names:", safe(lambda: [resolve.get_action_name(i) for i in range(4)]))
+/tmp/opencode/atspi_actions.py:113: DeprecationWarning: Atspi.Accessible.get_text is deprecated
+  print("célula[0] get_text(0,-1):", safe(lambda: cell.get_text(0, -1)))
+app encontrado: fp-desktop
+
+botões: [('100%', 'toggle button'), ('150%', 'toggle button'), ('200%', 'toggle button'), ('Resolver conflito (2)', 'button'), ('Executar selecionados…', 'button')]
+
+-- botão resolver conflito: <Atspi.Accessible object at 0x7f89dc3a1e00 (AtspiAccessible at 0x557dc3de5080)>
+métodos relevantes: ['__getstate__', 'do_action', 'get_action', 'get_action_description', 'get_action_iface', 'get_action_name', 'get_n_actions', 'get_state_set', 'grab_focus', 'is_action', 'states']
+action names: ['press', '', '', '']
+grab_focus: True
+do_action(0): True
+
+diálogos encontrados: 1
+dialog :: 'Resolver conflito de destino' [children=6]
+  heading :: 'Resolver conflito de destino' [children=0]
+  paragraph :: '' [children=0]
+  panel :: 'Como proceder?' [children=2]
+    label :: '' [children=0]
+    section :: '' [children=3]
+      label :: '' [children=1]
+        radio button :: 'Pular este arquivo' [children=0]
+      label :: '' [children=1]
+        radio button :: 'Manter ambos (sufixo numérico)' [children=0]
+      label :: '' [children=1]
+        radio button :: 'Escolher outro destino' [children=0]
+  paragraph :: '' [children=0]
+  button :: 'Cancelar' [children=0]
+  button :: 'Confirmar' [children=0]
+radio Manter ambos (sufixo numérico) antes: False ação: True depois: True
+fechando por AT-SPI: True
+diálogos após fechar: 0
+
+tree items: 6 ['Raízes autorizadas', 'Downloads', 'Documentos', 'Projetos', 'Fotos', 'Mídia']
+grab_focus tree item: True
+
+tabela: Plano fictício de organização · 20 itens · 4 selecionados
+linhas: 21 células: 140 cabeçalhos: 7
+nomes de células não vazios: 120 de 140
+célula[0] métodos de texto: ['copy_text', 'cut_text', 'delete_text', 'get_editable_text', 'get_editable_text_iface', 'get_help_text', 'get_hypertext', 'get_hypertext_iface', 'get_text', 'get_text_after_offset', 'get_text_at_offset', 'get_text_attribute_value', 'get_text_attributes', 'get_text_before_offset', 'get_text_iface']
+célula[0] get_text(0,-1): <erro: Atspi.Accessible.get_text() takes exactly 1 argument (3 given)>
+célula[0] attrs: {'tag': 'td', 'toolkit': 'WebKitGTK', 'computed-role': 'cell'}
+filhos textuais da célula[0]: []
+grab_focus segunda linha: True
+
+listbox virtualizado: Lista longa virtualizada com 5.000 itens fictícios opções renderizadas: 13
+
+checkboxes: 22 ['Reduzir movimento', 'Selecionar todos os itens do plano', 'Selecionar contrato_cliente_a.pdf', 'Selecionar nota_fiscal_2026-12.pdf', 'Selecionar logo-final.png', 'Selecionar IMG_0421.jpg']
+ações: ['check', '', '', '']
+estado antes: False resultados: [True, False, False] estado depois: False
+toggle 150% antes: False ação: True depois: False
+
+-- resumo --
+documentos web: 1
+nós totais: 280

@@ -1,0 +1,15 @@
+[package]
+name = "fpgov2a-lab"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+fp-domain = { path = "<REPO>/crates/fp-domain" }
+fp-fs = { path = "<REPO>/crates/fp-fs" }
+fp-journal = { path = "<REPO>/crates/fp-journal" }
+fp-core = { path = "<REPO>/crates/fp-core" }
+fp-poc-rs = { path = "<REPO>/tools/fp-poc-rs" }
+serde_json = "1"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+
+[workspace]

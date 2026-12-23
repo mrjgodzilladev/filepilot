@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D1 · Precision Workspace</title><style>
+:root{--bg:#0d1315;--panel:#141c1f;--panel2:#1b262a;--ink:#e6edf0;--muted:#9fb0b7;--line:#27353a;--acc:#4fd1c5;--acc-ink:#062a27;--warn:#ffc857;--danger:#ff8a8a;--ok:#7ee2a8;--radius:6px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Cantarell",system-ui,sans-serif}
+.proto-head{display:flex;gap:1rem;justify-content:space-between;align-items:baseline;padding:.7rem 1rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.proto-head h1{font-size:.95rem;margin:0;letter-spacing:.03em}.proto-head .sub{color:var(--muted);font-weight:400}
+.state-nav{display:flex;flex-wrap:wrap;gap:.3rem;padding:.5rem 1rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.state-nav button{font:inherit;font-size:.72rem;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:4px;padding:.2rem .45rem;cursor:pointer}
+.state-nav button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.app{display:grid;grid-template-columns:210px minmax(0,1fr) 280px;gap:.6rem;padding:.6rem;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:.6rem;min-width:0}
+.panel h2{font-size:.8rem;margin:0 0 .4rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+ul.tree{list-style:none;margin:0;padding:0;font-size:.82rem}ul.tree ul{list-style:none;padding-left:.8rem}ul.tree li{padding:.1rem 0}ul.tree .sel{color:var(--acc);font-weight:700}
+.content h3{margin:0 0 .2rem;font-size:1rem}.content .lead{color:var(--muted);font-size:.84rem;margin:.1rem 0 .6rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.8rem}.tbl caption{text-align:left;color:var(--muted);font-size:.72rem;padding-bottom:.3rem}
+.tbl th,.tbl td{text-align:left;padding:.28rem .35rem;border-bottom:1px solid var(--line)}.tbl thead th{font-size:.68rem;text-transform:uppercase;color:var(--muted);letter-spacing:.06em}
+.mono{font-family:"JetBrains Mono","Noto Sans Mono",monospace;font-size:.78rem}
+.note{border-left:3px solid var(--acc);background:var(--panel2);padding:.35rem .5rem;border-radius:4px;font-size:.78rem;margin-top:.5rem}
+.note.warn{border-color:var(--warn)}.note.danger{border-color:var(--danger)}.note.ok{border-color:var(--ok)}
+.badge{display:inline-block;font-size:.68rem;font-weight:700;padding:.02rem .35rem;border-radius:999px;border:1px solid var(--line)}
+.badge.ok{color:var(--ok)}.badge.warn{color:var(--warn)}.badge.danger{color:var(--danger)}.badge.info{color:var(--acc)}
+.actions{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem}
+button.primary,button.secondary{font:inherit;font-size:.78rem;border-radius:5px;padding:.25rem .55rem;cursor:pointer}
+button.primary{background:var(--acc);color:var(--acc-ink);border:1px solid var(--acc)}button.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.inspector dl{display:grid;grid-template-columns:80px 1fr;gap:.2rem .4rem;margin:0;font-size:.76rem}.inspector dt{color:var(--muted)}.inspector dd{margin:0;overflow-wrap:anywhere}
+.kbd{font-family:monospace;font-size:.72rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;padding:0 .25rem}
+@media(max-width:900px){.app{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header class="proto-head"><h1>FilePilot <span class="sub">· D1 · Precision Workspace</span></h1><p style="margin:0;font-size:.78rem;color:var(--muted)">Dados fictícios · nenhuma execução real · não homologado</p></header>
+<nav class="state-nav" aria-label="Estados do protótipo"><button type="button" data-state="welcome">1 · Boas-vindas</button><button type="button" data-state="workspace">2 · Seleção de workspace</button><button type="button" data-state="empty">3 · Workspace vazio</button><button type="button" data-state="scan">4 · Scan em andamento</button><button type="button" data-state="scan-result">5 · Resultado do scan</button><button type="button" data-state="dirs">6 · Navegação por diretórios</button><button type="button" data-state="table">7 · Visualização tabular</button><button type="button" data-state="rules">8 · Editor de regras</button><button type="button" data-state="rule-invalid">9 · Regra inválida</button><button type="button" data-state="preview">10 · Prévia de reorganização</button><button type="button" data-state="diff">11 · Comparação antes/depois</button><button type="button" data-state="explain">12 · Explicação de uma operação</button><button type="button" data-state="conflict">13 · Conflito de nomes</button><button type="button" data-state="blocked">14 · Operação bloqueada por segurança</button><button type="button" data-state="history">15 · Histórico experimental</button><button type="button" data-state="settings">16 · Configurações</button><button type="button" data-state="error">17 · Estado de erro</button><button type="button" data-state="recovery">18 · Recuperação experimental</button></nav>
+<p id="state-status" role="status" style="padding:.3rem 1rem;color:var(--muted);font-size:.78rem;margin:0">Estado 1.</p>
+<main><div data-panel="welcome" >
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-welcome">
+    <h3>Boas-vindas</h3>
+    <p class="lead">O FilePilot organiza arquivos com prévia e histórico. Nada é alterado sem a sua revisão.</p>
+    
+    <div class="note ">Nenhuma pasta foi acessada ainda.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Começar</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Boas-vindas</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div><div data-panel="workspace" hidden>
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-workspace">
+    <h3>Seleção de workspace</h3>
+    <p class="lead">Escolha as pastas autorizadas. O app só lê o que estiver aqui.</p>
+    <table class='tbl'><caption>Seleção de workspace · dados fictícios</caption><thead><tr><th>Item</th><th>Destino/valor</th><th>Estado</th></tr></thead><tbody><tr><td>Download</td><td class='mono'>~/Downloads</td><td><span class="badge info">312 arquivos</span></td></tr><tr><td>Documentos</td><td class='mono'>~/Documentos</td><td><span class="badge info">1.204 arquivos</span></td></tr><tr><td>Projetos</td><td class='mono'>~/Projetos</td><td><span class="badge info">não autorizada</span></td></tr><tr><td>HD externo</td><td class='mono'>/mnt/hd</td><td><span class="badge info">desconectado</span></td></tr></tbody></table>
+    <div class="note ">O journal fica em disco local, fora das pastas sincronizadas.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Continuar com 2 pastas</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Seleção de workspace</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div><div data-panel="empty" hidden>
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-empty">
+    <h3>Workspace vazio</h3>
+    <p class="lead">Nenhum arquivo encontrado nas raízes autorizadas.</p>
+    
+    <div class="note ">Verifique se a pasta certa foi escolhida ou adicione outra raiz.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Adicionar pasta</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Workspace vazio</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div><div data-panel="scan" hidden>
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-scan">
+    <h3>Scan em andamento</h3>
+    <p class="lead">Varredura somente leitura. Você pode cancelar sem consequência.</p>
+    <table class='tbl'><caption>Scan em andamento · dados fictícios</caption><thead><tr><th>Item</th><th>Destino/valor</th><th>Estado</th></tr></thead><tbody><tr><td>Metadados</td><td class='mono'>198 de 312</td><td><span class="badge info">em andamento</span></td></tr><tr><td>Conteúdo</td><td class='mono'>0</td><td><span class="badge info">aguardando</span></td></tr><tr><td>Erros</td><td class='mono'>0</td><td><span class="badge info">nenhum</span></td></tr></tbody></table>
+    <div class="note ">Nada foi alterado. O inventário é uma fotografia.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Cancelar varredura</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Scan em andamento</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div><div data-panel="scan-result" hidden>
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-scan-result">
+    <h3>Resultado do scan</h3>
+    <p class="lead">312 arquivos em 14 pastas. Dois downloads parecem incompletos.</p>
+    <table class='tbl'><caption>Resultado do scan · dados fictícios</caption><thead><tr><th>Item</th><th>Destino/valor</th><th>Estado</th></tr></thead><tbody><tr><td>PDF</td><td class='mono'>212</td><td><span class="badge ok">prontos</span></td></tr><tr><td>Imagens</td><td class='mono'>41</td><td><span class="badge info">prontas</span></td></tr><tr><td>Compactados</td><td class='mono'>33</td><td><span class="badge ok">prontos</span></td></tr><tr><td>Incompletos</td><td class='mono'>2</td><td><span class="badge info">serão ignorados</span></td></tr></tbody></table>
+    <div class="note ">Arquivos em download ficam de fora por padrão.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Criar regras</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Resultado do scan</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div><div data-panel="dirs" hidden>
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-dirs">
+    <h3>Navegação por diretórios</h3>
+    <p class="lead">Uma árvore comum, com foco e estado selecionado visíveis.</p>
+    <table class='tbl'><caption>Navegação por diretórios · dados fictícios</caption><thead><tr><th>Item</th><th>Destino/valor</th><th>Estado</th></tr></thead><tbody><tr><td>Downloads/2026</td><td class='mono'>198 arquivos</td><td><span class="badge ok">selecionado</span></td></tr><tr><td>Downloads/Pendentes</td><td class='mono'>2 arquivos</td><td></td></tr><tr><td>Documentos/Financeiro</td><td class='mono'>84 arquivos</td><td></td></tr></tbody></table>
+    <div class="note ">Pastas são expandidas sem sair da raiz autorizada.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Abrir pasta</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Navegação por diretórios</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div><div data-panel="table" hidden>
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-table">
+    <h3>Visualização tabular</h3>
+    <p class="lead">Compare nome, tamanho, tipo, data e situação em uma tabela.</p>
+    <table class='tbl'><caption>Visualização tabular · dados fictícios</caption><thead><tr><th>Item</th><th>Destino/valor</th><th>Estado</th></tr></thead><tbody><tr><td>contrato_cliente_a.pdf</td><td class='mono'>482 KB</td><td><span class="badge ok">pronto</span></td></tr><tr><td>nota_fiscal_2026-12.pdf</td><td class='mono'>91 KB</td><td><span class="badge ok">pronto</span></td></tr><tr><td>logo-final.png</td><td class='mono'>2,2 MB</td><td><span class="badge warn">conflito</span></td></tr><tr><td>backup-old.tar.gz</td><td class='mono'>512 MB</td><td><span class="badge danger">inválido</span></td></tr></tbody></table>
+    <div class="note ">Seleção múltipla com teclado: Espaço marca, Shift+seta estende.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Revisar seleção</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Visualização tabular</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div><div data-panel="rules" hidden>
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-rules">
+    <h3>Editor de regras</h3>
+    <p class="lead">Regras são dados: condição, ação, destino e prioridade.</p>
+    <table class='tbl'><caption>Editor de regras · dados fictícios</caption><thead><tr><th>Item</th><th>Destino/valor</th><th>Estado</th></tr></thead><tbody><tr><td>Notas fiscais</td><td class='mono'>6 condições</td><td><span class="badge info">prioridade 20</span></td></tr><tr><td>Design</td><td class='mono'>4 condições</td><td><span class="badge info">prioridade 10</span></td></tr><tr><td>Exports</td><td class='mono'>3 condições</td><td><span class="badge warn">prioridade 10 · conflito</span></td></tr></tbody></table>
+    <div class="note ">Empate de prioridade com destinos diferentes exige decisão humana.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Salvar regra</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Editor de regras</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div><div data-panel="rule-invalid" hidden>
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-rule-invalid">
+    <h3>Regra inválida</h3>
+    <p class="lead">A regra não pode ser salva enquanto o destino for inválido.</p>
+    <table class='tbl'><caption>Regra inválida · dados fictícios</caption><thead><tr><th>Item</th><th>Destino/valor</th><th>Estado</th></tr></thead><tbody><tr><td>Condição</td><td class='mono'>extensão = pdf</td><td><span class="badge ok">válida</span></td></tr><tr><td>Destino</td><td class='mono'>../fora</td><td><span class="badge danger">rejeitado: travessia</span></td></tr><tr><td>Prioridade</td><td class='mono'>abc</td><td><span class="badge danger">rejeitado: número</span></td></tr></tbody></table>
+    <div class="note ">Erros são explicados no campo, não em um toast genérico.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Corrigir</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Regra inválida</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div><div data-panel="preview" hidden>
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-preview">
+    <h3>Prévia de reorganização</h3>
+    <p class="lead">12 itens: 9 prontos, 2 conflitos, 1 inválido. Nada foi alterado.</p>
+    <table class='tbl'><caption>Prévia de reorganização · dados fictícios</caption><thead><tr><th>Item</th><th>Destino/valor</th><th>Estado</th></tr></thead><tbody><tr><td>contrato_cliente_a.pdf</td><td class='mono'>Jurídico/</td><td><span class="badge ok">pronto</span></td></tr><tr><td>logo-final.png</td><td class='mono'>Marca/Logos/</td><td><span class="badge warn">conflito</span></td></tr><tr><td>backup-old.tar.gz</td><td class='mono'>Backups/</td><td><span class="badge danger">inválido</span></td></tr><tr><td>IMG_0421.jpg</td><td class='mono'>Fotos/2026/</td><td><span class="badge ok">pronto</span></td></tr></tbody></table>
+    <div class="note ">A prévia é somente leitura e não cria pastas.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Revisar 9 prontos</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Prévia de reorganização</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div><div data-panel="diff" hidden>
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-diff">
+    <h3>Comparação antes/depois</h3>
+    <p class="lead">Veja exatamente o que muda em cada arquivo.</p>
+    <table class='tbl'><caption>Comparação antes/depois · dados fictícios</caption><thead><tr><th>Item</th><th>Destino/valor</th><th>Estado</th></tr></thead><tbody><tr><td>nota_fiscal.pdf</td><td class='mono'>Downloads → Financeiro/2026</td><td><span class="badge info">mover</span></td></tr><tr><td>logo.png</td><td class='mono'>Downloads → Logos/logo-2.png</td><td><span class="badge info">manter ambos</span></td></tr><tr><td>contrato.pdf</td><td class='mono'>sem mudança</td><td><span class="badge info">pular</span></td></tr></tbody></table>
+    <div class="note ">O destino existente é comparado por tamanho e hash quando disponível.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Aplicar seleção</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Comparação antes/depois</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div><div data-panel="explain" hidden>
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-explain">
+    <h3>Explicação de uma operação</h3>
+    <p class="lead">Por que este arquivo foi escolhido e o que acontecerá com ele.</p>
+    <table class='tbl'><caption>Explicação de uma operação · dados fictícios</caption><thead><tr><th>Item</th><th>Destino/valor</th><th>Estado</th></tr></thead><tbody><tr><td>Regra vencedora</td><td class='mono'>Notas fiscais (20)</td><td></td></tr><tr><td>Outras que casaram</td><td class='mono'>PDFs (10)</td><td></td></tr><tr><td>Destino</td><td class='mono'>Documentos/Financeiro/2026/</td><td><span class="badge info">não existe</span></td></tr><tr><td>Recuperação</td><td class='mono'>desfazível se o destino não mudar</td><td></td></tr></tbody></table>
+    <div class="note ">Toda linha do plano tem uma explicação legível.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Entendi</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Explicação de uma operação</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div><div data-panel="conflict" hidden>
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-conflict">
+    <h3>Conflito de nomes</h3>
+    <p class="lead">O destino já existe. Nada foi sobrescrito.</p>
+    <table class='tbl'><caption>Conflito de nomes · dados fictícios</caption><thead><tr><th>Item</th><th>Destino/valor</th><th>Estado</th></tr></thead><tbody><tr><td>Origem</td><td class='mono'>logo-final.png · 2,2 MB</td><td><span class="badge info">2026-12-10</span></td></tr><tr><td>Destino</td><td class='mono'>logo-final.png · 1,9 MB</td><td><span class="badge info">2026-06-02</span></td></tr></tbody></table>
+    <div class="note ">Opções: pular, manter ambos com sufixo, escolher outro destino. Substituir não existe no MVP.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Manter ambos</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Conflito de nomes</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div><div data-panel="blocked" hidden>
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-blocked">
+    <h3>Operação bloqueada por segurança</h3>
+    <p class="lead">O journal não pôde ser aberto. Movimentações estão bloqueadas.</p>
+    <table class='tbl'><caption>Operação bloqueada por segurança · dados fictícios</caption><thead><tr><th>Item</th><th>Destino/valor</th><th>Estado</th></tr></thead><tbody><tr><td>Journal</td><td class='mono'>indisponível</td><td><span class="badge danger">bloqueado</span></td></tr><tr><td>Backup</td><td class='mono'>2026-12-22 12:00</td><td><span class="badge ok">disponível</span></td></tr><tr><td>Modo</td><td class='mono'>somente leitura</td><td></td></tr></tbody></table>
+    <div class="note danger">Nada será apagado automaticamente. A revisão é humana.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Restaurar backup</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Operação bloqueada por segurança</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div><div data-panel="history" hidden>
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-history">
+    <h3>Histórico experimental</h3>
+    <p class="lead">O que aconteceu, inclusive falhas e estados ambíguos.</p>
+    <table class='tbl'><caption>Histórico experimental · dados fictícios</caption><thead><tr><th>Item</th><th>Destino/valor</th><th>Estado</th></tr></thead><tbody><tr><td>14:02</td><td class='mono'>287 itens</td><td><span class="badge ok">concluída</span></td></tr><tr><td>13:40</td><td class='mono'>12 itens</td><td><span class="badge info">desfeita</span></td></tr><tr><td>13:10</td><td class='mono'>8 itens</td><td><span class="badge danger">1 falhou</span></td></tr><tr><td>12:55</td><td class='mono'>3 itens</td><td><span class="badge warn">requer revisão</span></td></tr></tbody></table>
+    <div class="note ">O histórico não reescreve falha como sucesso.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Ver sessão</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Histórico experimental</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div><div data-panel="settings" hidden>
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-settings">
+    <h3>Configurações</h3>
+    <p class="lead">Idioma, aparência, acessibilidade e local do journal.</p>
+    <table class='tbl'><caption>Configurações · dados fictícios</caption><thead><tr><th>Item</th><th>Destino/valor</th><th>Estado</th></tr></thead><tbody><tr><td>Idioma</td><td class='mono'>Português (Brasil)</td><td><span class="badge info">padrão</span></td></tr><tr><td>Tema</td><td class='mono'>Automático</td><td></td></tr><tr><td>Movimento</td><td class='mono'>Reduzir</td><td><span class="badge info">preferência</span></td></tr><tr><td>Journal</td><td class='mono'>~/.local/share/filepilot</td><td><span class="badge info">local</span></td></tr></tbody></table>
+    <div class="note ">O journal nunca deve ficar em pasta sincronizada.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Salvar</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Configurações</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div><div data-panel="error" hidden>
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-error">
+    <h3>Estado de erro</h3>
+    <p class="lead">Algo falhou e o estado real é mostrado, sem esconder nada.</p>
+    <table class='tbl'><caption>Estado de erro · dados fictícios</caption><thead><tr><th>Item</th><th>Destino/valor</th><th>Estado</th></tr></thead><tbody><tr><td>Operação</td><td class='mono'>#42 mover relatorio.pdf</td><td><span class="badge danger">falhou</span></td></tr><tr><td>Motivo</td><td class='mono'>permissão negada</td><td><span class="badge info">EACCES</span></td></tr><tr><td>Origem</td><td class='mono'>intacta</td><td><span class="badge info">verificada</span></td></tr><tr><td>Destino</td><td class='mono'>não criado</td><td></td></tr></tbody></table>
+    <div class="note ">Falha parcial nunca é apresentada como sucesso integral.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Ver detalhes</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Estado de erro</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div><div data-panel="recovery" hidden>
+<div class="app">
+  <nav class="panel tree" aria-label="Pastas">
+    <h2>Raízes</h2>
+    <ul class="tree"><li class="sel">Downloads</li><li>Documentos<ul><li>Financeiro</li><li>Jurídico</li></ul></li><li>Projetos</li><li>Fotos</li></ul>
+    <h2 style="margin-top:.8rem">Filtros</h2>
+    <div class="mono">prontos · conflitos · inválidos</div>
+  </nav>
+  <main class="panel content" id="main-recovery">
+    <h3>Recuperação experimental</h3>
+    <p class="lead">Uma operação ficou no meio do caminho. As duas cópias existem e são idênticas.</p>
+    <table class='tbl'><caption>Recuperação experimental · dados fictícios</caption><thead><tr><th>Item</th><th>Destino/valor</th><th>Estado</th></tr></thead><tbody><tr><td>Origem</td><td class='mono'>Downloads/relatorio.pdf</td><td><span class="badge info">presente · hash 4f2a</span></td></tr><tr><td>Destino</td><td class='mono'>Documentos/Relatórios/relatorio.pdf</td><td><span class="badge info">presente · hash 4f2a</span></td></tr><tr><td>Decisão</td><td class='mono'>manter as duas</td><td><span class="badge info">padrão seguro</span></td></tr></tbody></table>
+    <div class="note ">Nenhuma cópia é apagada automaticamente. A decisão fica registrada.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Registrar decisão</button><button class="secondary" type="button">Voltar</button></div>
+  </main>
+  <aside class="panel inspector" aria-label="Inspetor">
+    <h2>Inspetor</h2>
+    <dl><dt>Estado</dt><dd>Recuperação experimental</dd><dt>Modo</dt><dd>protótipo descartável</dd><dt>Execução real</dt><dd>nenhuma</dd><dt>Dados</dt><dd>fictícios</dd></dl>
+    <h2 style="margin-top:.7rem">Atalhos</h2>
+    <div class="mono"><span class="kbd">J</span>/<span class="kbd">K</span> navegar · <span class="kbd">Espaço</span> marcar · <span class="kbd">Esc</span> fechar</div>
+  </aside>
+</div></div></main>
+<script>
+const buttons=[...document.querySelectorAll('.state-nav button')];
+const sections=[...document.querySelectorAll('[data-panel]')];
+function show(id){
+  for(const s of sections) s.hidden = s.dataset.panel !== id;
+  for(const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.state===id));
+  const label=buttons.find(b=>b.dataset.state===id)?.textContent ?? id;
+  document.getElementById('state-status').textContent='Exibindo: '+label+'.';
+}
+for(const b of buttons) b.addEventListener('click',()=>show(b.dataset.state));
+show(buttons[0].dataset.state);
+</script>
+</body></html>

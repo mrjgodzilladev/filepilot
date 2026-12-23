@@ -1,0 +1,202 @@
+{
+  "note": "triagem técnica por metadados; não é parecer jurídico",
+  "components_total": 497,
+  "by_ecosystem": {
+    "cargo": 394,
+    "npm": 103
+  },
+  "license_raw_counts": {
+    "MIT OR Apache-2.0": 170,
+    "MIT": 144,
+    "Apache-2.0 OR MIT": 47,
+    "Apache-2.0": 30,
+    "MPL-2.0": 19,
+    "Unicode-3.0": 18,
+    "Zlib OR Apache-2.0 OR MIT": 16,
+    "MIT/Apache-2.0": 13,
+    "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT": 5,
+    "Unlicense OR MIT": 4,
+    "BSD-3-Clause": 3,
+    "Apache-2.0/MIT": 3,
+    "CC0-1.0 OR MIT-0 OR Apache-2.0": 2,
+    "Zlib": 2,
+    "ISC": 2,
+    "MIT OR Zlib OR Apache-2.0": 2,
+    "BSD-3-Clause OR MIT OR Apache-2.0": 2,
+    "MIT OR Apache-2.0 OR LGPL-2.1-or-later": 2,
+    "MIT OR Apache-2.0 OR Zlib": 2,
+    "Unlicense/MIT": 2,
+    "(MIT OR Apache-2.0) AND Unicode-3.0": 2,
+    "0BSD OR MIT OR Apache-2.0": 1,
+    "CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception": 1,
+    "BSD-3-Clause AND MIT": 1,
+    "BSD-3-Clause/MIT": 1,
+    "Apache-2.0 AND MIT": 1,
+    "Apache-2.0 / MIT": 1,
+    "Apache-2.0 WITH LLVM-exception": 1
+  },
+  "flagged": [
+    {
+      "ecosystem": "cargo",
+      "name": "cssparser",
+      "version": "0.38.0",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "cssparser-macros",
+      "version": "0.7.1",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "dtoa-short",
+      "version": "0.3.5",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "option-ext",
+      "version": "0.2.0",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "r-efi",
+      "version": "5.3.0",
+      "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+      "class": "weak-copyleft"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "r-efi",
+      "version": "7.2.0",
+      "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+      "class": "weak-copyleft"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "selectors",
+      "version": "0.41.0",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@axe-core/playwright",
+      "version": "4.14.1",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft",
+      "dev": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "axe-core",
+      "version": "4.14.1",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft",
+      "dev": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft",
+      "dev": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-android-arm64",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft",
+      "dev": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-darwin-arm64",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft",
+      "dev": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-darwin-x64",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft",
+      "dev": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-freebsd-x64",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft",
+      "dev": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-linux-arm-gnueabihf",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft",
+      "dev": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-linux-arm64-gnu",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft",
+      "dev": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-linux-arm64-musl",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft",
+      "dev": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-linux-x64-gnu",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft",
+      "dev": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-linux-x64-musl",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft",
+      "dev": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-win32-arm64-msvc",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft",
+      "dev": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "class": "weak-copyleft",
+      "dev": true
+    }
+  ],
+  "flagged_total": 21
+}

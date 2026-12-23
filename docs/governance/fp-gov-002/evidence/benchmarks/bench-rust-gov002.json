@@ -1,0 +1,170 @@
+{
+  "environment": {
+    "cpus": 16,
+    "date": "unix:1797960889",
+    "kernel": "7.3.7-2-cachyos",
+    "shm_fs_dev": 28,
+    "work_fs_dev": 60
+  },
+  "runs": [
+    {
+      "cpu_ms": 80.0,
+      "files": 100,
+      "fixture_disk_mb": 4.78515625,
+      "hash_latency_ms": {
+        "p50": 0.008396,
+        "p95": 0.01078,
+        "p99": 0.037582
+      },
+      "io_read_bytes": 0.0,
+      "io_write_bytes": 0.0,
+      "reps": 3,
+      "rss_mb": 6.46484375,
+      "stage_range": {
+        "fs_ops_ms": [
+          25.420395,
+          28.860909
+        ],
+        "hash_ms": [
+          1.010588,
+          2.431539
+        ],
+        "inventory_ms": [
+          0.15197,
+          0.189512
+        ],
+        "journal_batched_ms": [
+          16.822192,
+          17.363936
+        ],
+        "journal_ms": [
+          20.215355,
+          21.222588
+        ],
+        "plan_ms": [
+          0.176828,
+          0.235199
+        ],
+        "recovery_ms": [
+          3.755825,
+          3.922092
+        ]
+      },
+      "stages": {
+        "fs_ops_ms": 26.889518,
+        "hash_ms": 1.054883,
+        "inventory_ms": 0.168531,
+        "journal_batched_ms": 17.003718,
+        "journal_ms": 20.794490999999997,
+        "plan_ms": 0.181867,
+        "recovery_ms": 3.81598
+      }
+    },
+    {
+      "cpu_ms": 840.0,
+      "files": 1000,
+      "fixture_disk_mb": 12.015625,
+      "hash_latency_ms": {
+        "p50": 0.008446,
+        "p95": 0.012073,
+        "p99": 0.017013
+      },
+      "io_read_bytes": 0.0,
+      "io_write_bytes": 0.0,
+      "reps": 3,
+      "rss_mb": 10.3671875,
+      "stage_range": {
+        "fs_ops_ms": [
+          259.21288999999996,
+          261.53485
+        ],
+        "hash_ms": [
+          9.730613,
+          10.403407
+        ],
+        "inventory_ms": [
+          1.291874,
+          1.47849
+        ],
+        "journal_batched_ms": [
+          157.95649,
+          170.774794
+        ],
+        "journal_ms": [
+          195.730363,
+          203.704144
+        ],
+        "plan_ms": [
+          2.299516,
+          4.666944
+        ],
+        "recovery_ms": [
+          38.767268,
+          38.993831
+        ]
+      },
+      "stages": {
+        "fs_ops_ms": 260.56292599999995,
+        "hash_ms": 9.894015,
+        "inventory_ms": 1.349534,
+        "journal_batched_ms": 164.832197,
+        "journal_ms": 198.701851,
+        "plan_ms": 2.468961,
+        "recovery_ms": 38.776656
+      }
+    },
+    {
+      "cpu_ms": 7080.0,
+      "files": 10000,
+      "fixture_disk_mb": 79.85546875,
+      "hash_latency_ms": {
+        "p50": 0.009047,
+        "p95": 0.011532,
+        "p99": 0.016521
+      },
+      "io_read_bytes": 0.0,
+      "io_write_bytes": 0.0,
+      "reps": 3,
+      "rss_mb": 29.2578125,
+      "stage_range": {
+        "fs_ops_ms": [
+          2721.7448,
+          2752.192666
+        ],
+        "hash_ms": [
+          97.188442,
+          101.264005
+        ],
+        "inventory_ms": [
+          14.175934,
+          14.738918
+        ],
+        "journal_batched_ms": [
+          1682.687593,
+          1710.924946
+        ],
+        "journal_ms": [
+          2054.688261,
+          2118.546858
+        ],
+        "plan_ms": [
+          24.657951,
+          26.705478000000003
+        ],
+        "recovery_ms": [
+          43.516569,
+          45.04765
+        ]
+      },
+      "stages": {
+        "fs_ops_ms": 2733.207326,
+        "hash_ms": 100.518784,
+        "inventory_ms": 14.232923,
+        "journal_batched_ms": 1694.0308690000002,
+        "journal_ms": 2061.471058,
+        "plan_ms": 25.591412,
+        "recovery_ms": 44.405334
+      }
+    }
+  ]
+}

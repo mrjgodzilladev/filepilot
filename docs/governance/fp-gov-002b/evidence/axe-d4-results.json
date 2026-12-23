@@ -1,0 +1,20 @@
+{
+ "welcome": [],
+ "workspace": [],
+ "empty": [],
+ "scan": [],
+ "scan-result": [],
+ "dirs": [],
+ "table": [],
+ "rules": [],
+ "rule-invalid": [],
+ "preview": [],
+ "diff": [],
+ "explain": [],
+ "conflict": [],
+ "blocked": [],
+ "history": [],
+ "settings": [],
+ "error": [],
+ "recovery": []
+}

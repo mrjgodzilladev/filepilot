@@ -1,0 +1,67 @@
+name: Relato de bug
+description: Algo se comportou diferente do documentado (sem exploração de segurança)
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado pelo relato. **Não inclua exploit, segredo, caminho pessoal ou dados de terceiros.**
+        Vulnerabilidades devem seguir SECURITY.md, não este formulário.
+  - type: input
+    id: version
+    attributes:
+      label: Versão ou commit
+      description: Saída de `fp-desktop --version` ou hash do commit
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Plataforma
+      options:
+        - Linux (Wayland)
+        - Linux (X11)
+        - Windows
+        - macOS
+        - Outra / desconhecida
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: O que aconteceu
+      description: Inclua a mensagem de erro exata, se houver
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: O que você esperava
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Segurança dos dados
+      options:
+        - label: Ocorreu perda, corrupção ou alteração inesperada de arquivos
+        - label: Usei apenas dados/fixtures sintéticas ou uma cópia descartável
+        - label: Não estou reportando uma vulnerabilidade explorável por este canal
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs relevantes
+      description: Remova caminhos pessoais e dados sensíveis antes de colar
+      render: shell

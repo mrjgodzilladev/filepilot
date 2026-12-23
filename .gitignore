@@ -1,0 +1,38 @@
+# Builds e artefatos locais
+/target/
+apps/desktop/dist/
+apps/desktop/node_modules/
+apps/desktop/test-results/
+apps/desktop/playwright-report/
+apps/desktop/blob-report/
+apps/desktop/.vite/
+# ícone PNG é gerado a partir de icon.svg (ver icons/README.md)
+apps/desktop/src-tauri/icons/icon.png
+
+# Python/editor/temporários
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+*.swp
+*~
+
+# Dados de runtime e journals (nunca versionar)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+journal*.db*
+
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Fixtures descartáveis
+/tmp/
+.fixtures/

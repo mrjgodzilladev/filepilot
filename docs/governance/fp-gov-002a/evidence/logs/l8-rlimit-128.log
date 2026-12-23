@@ -1,0 +1,4 @@
+L8 RLIMIT_NOFILE env   = Some("128")
+L8 limite efetivo     = Max open files            128                  128                  files     
+L8 scan OK: 240 entradas, 0 erros, truncado=false
+L8 VEREDITO: concluído sem panic sob o limite corrente

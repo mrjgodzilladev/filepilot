@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3 · Visual File Studio</title><style>
+:root{--bg:#111014;--panel:#19171f;--panel2:#221f2a;--ink:#f2eef8;--muted:#a89fb8;--line:#322d3d;--acc:#ff7a59;--acc2:#b48cff;--ok:#7ee2a8;--warn:#ffc857;--danger:#ff8a8a;--radius:12px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Cantarell",system-ui,sans-serif}
+.proto-head{display:flex;gap:1rem;justify-content:space-between;align-items:baseline;padding:.8rem 1.1rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.proto-head h1{font-size:1rem;margin:0;letter-spacing:.02em}.proto-head .sub{color:var(--muted);font-weight:400}
+.state-nav{display:flex;flex-wrap:wrap;gap:.3rem;padding:.55rem 1.1rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.state-nav button{font:inherit;font-size:.72rem;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:.2rem .5rem;cursor:pointer}
+.state-nav button[aria-pressed=true]{background:var(--acc);color:#1a0d08;border-color:var(--acc);font-weight:700}
+.studio{display:grid;grid-template-columns:190px minmax(0,1fr) 260px;gap:.7rem;padding:.7rem;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:.7rem;min-width:0}
+.panel h2{font-size:.72rem;margin:0 0 .45rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.rail ul{list-style:none;margin:0;padding:0;font-size:.82rem}.rail li{padding:.18rem 0}.rail .sel{color:var(--acc);font-weight:700}
+.studio-main h3{font-size:1.25rem;margin:0 0 .2rem;letter-spacing:-.01em}.studio-main .lead{color:var(--muted);font-size:.86rem;margin:.1rem 0 .7rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.5rem}
+.tile{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:.55rem .65rem;min-width:0}
+.tile .k{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.tile .v{font-size:.9rem;font-weight:700;overflow-wrap:anywhere}.tile .d{font-size:.76rem;color:var(--muted)}
+.note{border-left:3px solid var(--acc2);background:var(--panel2);padding:.4rem .6rem;border-radius:4px;font-size:.8rem;margin-top:.6rem}
+.note.warn{border-color:var(--warn)}.note.danger{border-color:var(--danger)}.note.ok{border-color:var(--ok)}
+.badge{display:inline-block;font-size:.68rem;font-weight:700;padding:.02rem .4rem;border-radius:999px;border:1px solid var(--line)}
+.badge.ok{color:var(--ok)}.badge.warn{color:var(--warn)}.badge.danger{color:var(--danger)}.badge.info{color:var(--acc2)}
+.actions{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.7rem}
+button.primary,button.secondary{font:inherit;font-size:.8rem;border-radius:8px;padding:.3rem .65rem;cursor:pointer}
+button.primary{background:var(--acc);color:#1a0d08;border:1px solid var(--acc);font-weight:700}button.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.timeline ol{margin:0;padding-left:1rem;font-size:.78rem;color:var(--muted)}.timeline li{margin:.3rem 0}.timeline .now{color:var(--ink);font-weight:700}
+@media(max-width:900px){.studio{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header class="proto-head"><h1>FilePilot <span class="sub">· D3 · Visual File Studio</span></h1><p style="margin:0;font-size:.78rem;color:var(--muted)">Dados fictícios · nenhuma execução real · não homologado</p></header>
+<nav class="state-nav" aria-label="Estados do protótipo"><button type="button" data-state="welcome">1 · Boas-vindas</button><button type="button" data-state="workspace">2 · Seleção de workspace</button><button type="button" data-state="empty">3 · Workspace vazio</button><button type="button" data-state="scan">4 · Scan em andamento</button><button type="button" data-state="scan-result">5 · Resultado do scan</button><button type="button" data-state="dirs">6 · Navegação por diretórios</button><button type="button" data-state="table">7 · Visualização tabular</button><button type="button" data-state="rules">8 · Editor de regras</button><button type="button" data-state="rule-invalid">9 · Regra inválida</button><button type="button" data-state="preview">10 · Prévia de reorganização</button><button type="button" data-state="diff">11 · Comparação antes/depois</button><button type="button" data-state="explain">12 · Explicação de uma operação</button><button type="button" data-state="conflict">13 · Conflito de nomes</button><button type="button" data-state="blocked">14 · Operação bloqueada por segurança</button><button type="button" data-state="history">15 · Histórico experimental</button><button type="button" data-state="settings">16 · Configurações</button><button type="button" data-state="error">17 · Estado de erro</button><button type="button" data-state="recovery">18 · Recuperação experimental</button></nav>
+<p id="state-status" role="status" style="padding:.3rem 1rem;color:var(--muted);font-size:.78rem;margin:0">Estado 1.</p>
+<main><div data-panel="welcome" >
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-welcome">
+    <h3>Boas-vindas</h3>
+    <p class="lead">O FilePilot organiza arquivos com prévia e histórico. Nada é alterado sem a sua revisão.</p>
+    <div class="tiles"><div class="tile"><div class="k">vazio</div><div class="v">Nada aqui</div></div></div>
+    <div class="note ">Nenhuma pasta foi acessada ainda.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Começar</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div><div data-panel="workspace" hidden>
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-workspace">
+    <h3>Seleção de workspace</h3>
+    <p class="lead">Escolha as pastas autorizadas. O app só lê o que estiver aqui.</p>
+    <div class="tiles"><div class="tile"><div class="k">Download</div><div class="v">~/Downloads</div><div class="d">312 arquivos</div></div><div class="tile"><div class="k">Documentos</div><div class="v">~/Documentos</div><div class="d">1.204 arquivos</div></div><div class="tile"><div class="k">Projetos</div><div class="v">~/Projetos</div><div class="d">não autorizada</div></div><div class="tile"><div class="k">HD externo</div><div class="v">/mnt/hd</div><div class="d">desconectado</div></div></div>
+    <div class="note ">O journal fica em disco local, fora das pastas sincronizadas.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Continuar com 2 pastas</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div><div data-panel="empty" hidden>
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-empty">
+    <h3>Workspace vazio</h3>
+    <p class="lead">Nenhum arquivo encontrado nas raízes autorizadas.</p>
+    <div class="tiles"><div class="tile"><div class="k">vazio</div><div class="v">Nada aqui</div></div></div>
+    <div class="note ">Verifique se a pasta certa foi escolhida ou adicione outra raiz.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Adicionar pasta</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div><div data-panel="scan" hidden>
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-scan">
+    <h3>Scan em andamento</h3>
+    <p class="lead">Varredura somente leitura. Você pode cancelar sem consequência.</p>
+    <div class="tiles"><div class="tile"><div class="k">Metadados</div><div class="v">198 de 312</div><div class="d">em andamento</div></div><div class="tile"><div class="k">Conteúdo</div><div class="v">0</div><div class="d">aguardando</div></div><div class="tile"><div class="k">Erros</div><div class="v">0</div><div class="d">nenhum</div></div></div>
+    <div class="note ">Nada foi alterado. O inventário é uma fotografia.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Cancelar varredura</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div><div data-panel="scan-result" hidden>
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-scan-result">
+    <h3>Resultado do scan</h3>
+    <p class="lead">312 arquivos em 14 pastas. Dois downloads parecem incompletos.</p>
+    <div class="tiles"><div class="tile"><div class="k">PDF</div><div class="v">212</div><div class="d">prontos</div></div><div class="tile"><div class="k">Imagens</div><div class="v">41</div><div class="d">prontas</div></div><div class="tile"><div class="k">Compactados</div><div class="v">33</div><div class="d">prontos</div></div><div class="tile"><div class="k">Incompletos</div><div class="v">2</div><div class="d">serão ignorados</div></div></div>
+    <div class="note ">Arquivos em download ficam de fora por padrão.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Criar regras</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div><div data-panel="dirs" hidden>
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-dirs">
+    <h3>Navegação por diretórios</h3>
+    <p class="lead">Uma árvore comum, com foco e estado selecionado visíveis.</p>
+    <div class="tiles"><div class="tile"><div class="k">Downloads/2026</div><div class="v">198 arquivos</div><div class="d">selecionado</div></div><div class="tile"><div class="k">Downloads/Pendentes</div><div class="v">2 arquivos</div><div class="d"></div></div><div class="tile"><div class="k">Documentos/Financeiro</div><div class="v">84 arquivos</div><div class="d"></div></div></div>
+    <div class="note ">Pastas são expandidas sem sair da raiz autorizada.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Abrir pasta</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div><div data-panel="table" hidden>
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-table">
+    <h3>Visualização tabular</h3>
+    <p class="lead">Compare nome, tamanho, tipo, data e situação em uma tabela.</p>
+    <div class="tiles"><div class="tile"><div class="k">contrato_cliente_a.pdf</div><div class="v">482 KB</div><div class="d">pronto</div></div><div class="tile"><div class="k">nota_fiscal_2026-12.pdf</div><div class="v">91 KB</div><div class="d">pronto</div></div><div class="tile"><div class="k">logo-final.png</div><div class="v">2,2 MB</div><div class="d">conflito</div></div><div class="tile"><div class="k">backup-old.tar.gz</div><div class="v">512 MB</div><div class="d">inválido</div></div></div>
+    <div class="note ">Seleção múltipla com teclado: Espaço marca, Shift+seta estende.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Revisar seleção</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div><div data-panel="rules" hidden>
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-rules">
+    <h3>Editor de regras</h3>
+    <p class="lead">Regras são dados: condição, ação, destino e prioridade.</p>
+    <div class="tiles"><div class="tile"><div class="k">Notas fiscais</div><div class="v">6 condições</div><div class="d">prioridade 20</div></div><div class="tile"><div class="k">Design</div><div class="v">4 condições</div><div class="d">prioridade 10</div></div><div class="tile"><div class="k">Exports</div><div class="v">3 condições</div><div class="d">prioridade 10 · conflito</div></div></div>
+    <div class="note ">Empate de prioridade com destinos diferentes exige decisão humana.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Salvar regra</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div><div data-panel="rule-invalid" hidden>
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-rule-invalid">
+    <h3>Regra inválida</h3>
+    <p class="lead">A regra não pode ser salva enquanto o destino for inválido.</p>
+    <div class="tiles"><div class="tile"><div class="k">Condição</div><div class="v">extensão = pdf</div><div class="d">válida</div></div><div class="tile"><div class="k">Destino</div><div class="v">../fora</div><div class="d">rejeitado: travessia</div></div><div class="tile"><div class="k">Prioridade</div><div class="v">abc</div><div class="d">rejeitado: número</div></div></div>
+    <div class="note ">Erros são explicados no campo, não em um toast genérico.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Corrigir</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div><div data-panel="preview" hidden>
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-preview">
+    <h3>Prévia de reorganização</h3>
+    <p class="lead">12 itens: 9 prontos, 2 conflitos, 1 inválido. Nada foi alterado.</p>
+    <div class="tiles"><div class="tile"><div class="k">contrato_cliente_a.pdf</div><div class="v">Jurídico/</div><div class="d">pronto</div></div><div class="tile"><div class="k">logo-final.png</div><div class="v">Marca/Logos/</div><div class="d">conflito</div></div><div class="tile"><div class="k">backup-old.tar.gz</div><div class="v">Backups/</div><div class="d">inválido</div></div><div class="tile"><div class="k">IMG_0421.jpg</div><div class="v">Fotos/2026/</div><div class="d">pronto</div></div></div>
+    <div class="note ">A prévia é somente leitura e não cria pastas.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Revisar 9 prontos</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div><div data-panel="diff" hidden>
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-diff">
+    <h3>Comparação antes/depois</h3>
+    <p class="lead">Veja exatamente o que muda em cada arquivo.</p>
+    <div class="tiles"><div class="tile"><div class="k">nota_fiscal.pdf</div><div class="v">Downloads → Financeiro/2026</div><div class="d">mover</div></div><div class="tile"><div class="k">logo.png</div><div class="v">Downloads → Logos/logo-2.png</div><div class="d">manter ambos</div></div><div class="tile"><div class="k">contrato.pdf</div><div class="v">sem mudança</div><div class="d">pular</div></div></div>
+    <div class="note ">O destino existente é comparado por tamanho e hash quando disponível.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Aplicar seleção</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div><div data-panel="explain" hidden>
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-explain">
+    <h3>Explicação de uma operação</h3>
+    <p class="lead">Por que este arquivo foi escolhido e o que acontecerá com ele.</p>
+    <div class="tiles"><div class="tile"><div class="k">Regra vencedora</div><div class="v">Notas fiscais (20)</div><div class="d"></div></div><div class="tile"><div class="k">Outras que casaram</div><div class="v">PDFs (10)</div><div class="d"></div></div><div class="tile"><div class="k">Destino</div><div class="v">Documentos/Financeiro/2026/</div><div class="d">não existe</div></div><div class="tile"><div class="k">Recuperação</div><div class="v">desfazível se o destino não mudar</div><div class="d"></div></div></div>
+    <div class="note ">Toda linha do plano tem uma explicação legível.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Entendi</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div><div data-panel="conflict" hidden>
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-conflict">
+    <h3>Conflito de nomes</h3>
+    <p class="lead">O destino já existe. Nada foi sobrescrito.</p>
+    <div class="tiles"><div class="tile"><div class="k">Origem</div><div class="v">logo-final.png · 2,2 MB</div><div class="d">2026-12-10</div></div><div class="tile"><div class="k">Destino</div><div class="v">logo-final.png · 1,9 MB</div><div class="d">2026-06-02</div></div></div>
+    <div class="note ">Opções: pular, manter ambos com sufixo, escolher outro destino. Substituir não existe no MVP.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Manter ambos</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div><div data-panel="blocked" hidden>
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-blocked">
+    <h3>Operação bloqueada por segurança</h3>
+    <p class="lead">O journal não pôde ser aberto. Movimentações estão bloqueadas.</p>
+    <div class="tiles"><div class="tile"><div class="k">Journal</div><div class="v">indisponível</div><div class="d">bloqueado</div></div><div class="tile"><div class="k">Backup</div><div class="v">2026-12-22 12:00</div><div class="d">disponível</div></div><div class="tile"><div class="k">Modo</div><div class="v">somente leitura</div><div class="d"></div></div></div>
+    <div class="note danger">Nada será apagado automaticamente. A revisão é humana.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Restaurar backup</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div><div data-panel="history" hidden>
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-history">
+    <h3>Histórico experimental</h3>
+    <p class="lead">O que aconteceu, inclusive falhas e estados ambíguos.</p>
+    <div class="tiles"><div class="tile"><div class="k">14:02</div><div class="v">287 itens</div><div class="d">concluída</div></div><div class="tile"><div class="k">13:40</div><div class="v">12 itens</div><div class="d">desfeita</div></div><div class="tile"><div class="k">13:10</div><div class="v">8 itens</div><div class="d">1 falhou</div></div><div class="tile"><div class="k">12:55</div><div class="v">3 itens</div><div class="d">requer revisão</div></div></div>
+    <div class="note ">O histórico não reescreve falha como sucesso.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Ver sessão</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div><div data-panel="settings" hidden>
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-settings">
+    <h3>Configurações</h3>
+    <p class="lead">Idioma, aparência, acessibilidade e local do journal.</p>
+    <div class="tiles"><div class="tile"><div class="k">Idioma</div><div class="v">Português (Brasil)</div><div class="d">padrão</div></div><div class="tile"><div class="k">Tema</div><div class="v">Automático</div><div class="d"></div></div><div class="tile"><div class="k">Movimento</div><div class="v">Reduzir</div><div class="d">preferência</div></div><div class="tile"><div class="k">Journal</div><div class="v">~/.local/share/filepilot</div><div class="d">local</div></div></div>
+    <div class="note ">O journal nunca deve ficar em pasta sincronizada.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Salvar</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div><div data-panel="error" hidden>
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-error">
+    <h3>Estado de erro</h3>
+    <p class="lead">Algo falhou e o estado real é mostrado, sem esconder nada.</p>
+    <div class="tiles"><div class="tile"><div class="k">Operação</div><div class="v">#42 mover relatorio.pdf</div><div class="d">falhou</div></div><div class="tile"><div class="k">Motivo</div><div class="v">permissão negada</div><div class="d">EACCES</div></div><div class="tile"><div class="k">Origem</div><div class="v">intacta</div><div class="d">verificada</div></div><div class="tile"><div class="k">Destino</div><div class="v">não criado</div><div class="d"></div></div></div>
+    <div class="note ">Falha parcial nunca é apresentada como sucesso integral.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Ver detalhes</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div><div data-panel="recovery" hidden>
+<div class="studio">
+  <nav class="panel rail" aria-label="Navegação">
+    <h2>Biblioteca</h2>
+    <ul><li class="sel">Downloads</li><li>Documentos</li><li>Projetos</li><li>Fotos</li><li>Mídia</li></ul>
+    <h2 style="margin-top:.8rem">Camadas</h2>
+    <ul><li>Regras</li><li>Conflitos</li><li>Histórico</li></ul>
+  </nav>
+  <main class="panel studio-main" id="main-recovery">
+    <h3>Recuperação experimental</h3>
+    <p class="lead">Uma operação ficou no meio do caminho. As duas cópias existem e são idênticas.</p>
+    <div class="tiles"><div class="tile"><div class="k">Origem</div><div class="v">Downloads/relatorio.pdf</div><div class="d">presente · hash 4f2a</div></div><div class="tile"><div class="k">Destino</div><div class="v">Documentos/Relatórios/relatorio.pdf</div><div class="d">presente · hash 4f2a</div></div><div class="tile"><div class="k">Decisão</div><div class="v">manter as duas</div><div class="d">padrão seguro</div></div></div>
+    <div class="note ">Nenhuma cópia é apagada automaticamente. A decisão fica registrada.</div>
+    <div class="actions"><button class="primary" type="button" onclick="this.textContent='(protótipo) ação registrada'">Registrar decisão</button><button class="secondary" type="button">Explorar</button></div>
+  </main>
+  <aside class="panel timeline" aria-label="Linha do tempo">
+    <h2>Trilha</h2>
+    <ol><li>Raízes autorizadas</li><li>Inventário</li><li class="now">Prévia</li><li>Revisão</li><li>Execução · bloqueada no MVP</li><li>Recuperação</li></ol>
+    <h2 style="margin-top:.8rem">Estado</h2>
+    <div class="mono">protótipo · nenhuma execução real</div>
+  </aside>
+</div></div></main>
+<script>
+const buttons=[...document.querySelectorAll('.state-nav button')];
+const sections=[...document.querySelectorAll('[data-panel]')];
+function show(id){
+  for(const s of sections) s.hidden = s.dataset.panel !== id;
+  for(const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.state===id));
+  const label=buttons.find(b=>b.dataset.state===id)?.textContent ?? id;
+  document.getElementById('state-status').textContent='Exibindo: '+label+'.';
+}
+for(const b of buttons) b.addEventListener('click',()=>show(b.dataset.state));
+show(buttons[0].dataset.state);
+</script>
+</body></html>

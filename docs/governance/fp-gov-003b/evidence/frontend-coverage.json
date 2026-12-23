@@ -1,0 +1,75 @@
+{
+  "method": "V8/CDP JS coverage via Playwright Chromium; IPC mockado; sem source maps",
+  "limitation": "não é cobertura de linhas Svelte/TS nem runtime Tauri",
+  "entries": [
+    {
+      "url": "/src/app.css",
+      "total_bytes": 8827,
+      "covered_bytes": 8790,
+      "percent": 99.58
+    },
+    {
+      "url": "/src/App.svelte",
+      "total_bytes": 23986,
+      "covered_bytes": 23243,
+      "percent": 96.9
+    },
+    {
+      "url": "/src/lib/ConflictDialog.svelte",
+      "total_bytes": 9264,
+      "covered_bytes": 8569,
+      "percent": 92.5
+    },
+    {
+      "url": "/src/lib/data.ts",
+      "total_bytes": 17705,
+      "covered_bytes": 17642,
+      "percent": 99.64
+    },
+    {
+      "url": "/src/lib/FileTable.svelte",
+      "total_bytes": 22825,
+      "covered_bytes": 19938,
+      "percent": 87.35
+    },
+    {
+      "url": "/src/lib/FolderTree.svelte",
+      "total_bytes": 14203,
+      "covered_bytes": 12339,
+      "percent": 86.88
+    },
+    {
+      "url": "/src/lib/Inspector.svelte",
+      "total_bytes": 6515,
+      "covered_bytes": 6283,
+      "percent": 96.44
+    },
+    {
+      "url": "/src/lib/VirtualList.svelte",
+      "total_bytes": 11379,
+      "covered_bytes": 10261,
+      "percent": 90.17
+    },
+    {
+      "url": "/src/lib/WorkspacePanel.svelte",
+      "total_bytes": 70683,
+      "covered_bytes": 66909,
+      "percent": 94.66
+    },
+    {
+      "url": "/src/lib/WorkspacePanel.svelte?svelte&type=style&lang.css",
+      "total_bytes": 1839,
+      "covered_bytes": 1802,
+      "percent": 97.99
+    },
+    {
+      "url": "/src/main.ts",
+      "total_bytes": 780,
+      "covered_bytes": 780,
+      "percent": 100
+    }
+  ],
+  "total_bytes": 188006,
+  "covered_bytes": 176556,
+  "percent": 93.91
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-capability",
+  "description": "Mínimo privilégio: janela principal, sem plugins de filesystem, shell, diálogo, HTTP ou processo. Comandos próprios do app não são permissões de plugin.",
+  "windows": ["main"],
+  "permissions": []
+}

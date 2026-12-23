@@ -1,0 +1,19 @@
+npm notice run fp-desktop-spike@0.0.0 npx
+npm notice run 'playwright' test
+[WebServer] npm notice run fp-desktop-spike@0.0.0 dev
+[WebServer] npm notice run vite
+
+Running 10 tests using 1 worker
+
+  ✓   1 [chromium] › tests/a11y.spec.ts:5:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › axe sem violações sérias ou críticas (1.3s)
+  ✓   2 [chromium] › tests/a11y.spec.ts:16:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › skip link é o primeiro foco e leva ao main (227ms)
+  ✓   3 [chromium] › tests/a11y.spec.ts:25:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › tabela: seleção por teclado e checkbox sincronizado (211ms)
+  ✓   4 [chromium] › tests/a11y.spec.ts:35:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › árvore: setas navegam e expandem (220ms)
+  ✓   5 [chromium] › tests/a11y.spec.ts:49:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › diálogo: abre, contém foco, Escape fecha e devolve foco (273ms)
+  ✓   6 [chromium] › tests/a11y.spec.ts:61:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › lista virtualizada: poucas opções no DOM e navegação por teclado (218ms)
+  ✓   7 [chromium] › tests/a11y.spec.ts:75:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › escala de texto 200% e viewport estreito sem overflow horizontal (263ms)
+  ✓   8 [chromium] › tests/a11y.spec.ts:92:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › tema de alto contraste aplica tokens (254ms)
+  ✓   9 [chromium] › tests/a11y.spec.ts:103:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › movimento reduzido zera transições (222ms)
+  ✓  10 [chromium] › tests/a11y.spec.ts:113:3 › acessibilidade automatizada (Chromium; proxy, não WebKitGTK) › foco visível em elementos interativos (214ms)
+
+  10 passed (5.0s)

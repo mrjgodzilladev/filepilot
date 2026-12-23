@@ -1,0 +1,7 @@
+L7 operações             = 100000
+L7 tempo total           = 20.829 s  (4801 ops/s)
+L7 db antes do checkpoint= 80.9 MiB, WAL 6.3 MiB (pico amostrado 6.3 MiB)
+L7 db após checkpoint    = 80.9 MiB, WAL 0.0 MiB
+L7 custo por operação    = 848 B (db) + eventos
+L7 integrity_check       = ok
+L7 recovery (nada pendente) = [] em 18.076588ms

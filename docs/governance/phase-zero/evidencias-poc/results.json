@@ -1,0 +1,1416 @@
+{
+  "environment": {
+    "date": "2026-12-22T12:44:51-0300",
+    "python": "3.14.10 (main, Nov 25 2026, 05:25:10) [GCC 16.2.1 20261122]",
+    "platform": "Linux-7.3.7-2-cachyos-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "kernel": "Linux <host> 7.3.7-2-cachyos #1 SMP PREEMPT_DYNAMIC Thu, 03 Dec 2026 10:41:20 +0000 x86_64",
+    "work_dir": "/tmp/opencode/filepilot-poc/work",
+    "work_dev": 57,
+    "shm_dir": "/dev/shm/filepilot-poc",
+    "shm_dev": 28,
+    "cross_fs": true
+  },
+  "results": [
+    {
+      "id": "S01",
+      "name": "Prévia somente leitura",
+      "status": "PASS",
+      "duration_s": 0.0031,
+      "checks": [
+        {
+          "name": "plano sem conflitos",
+          "ok": true,
+          "detail": "[('OK', ''), ('OK', ''), ('OK', ''), ('OK', ''), ('OK', ''), ('OK', '')]"
+        },
+        {
+          "name": "árvore idêntica antes/depois da prévia",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "journal não recebeu operações",
+          "ok": true,
+          "detail": "{}"
+        },
+        {
+          "name": "nenhum destino criado",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "name": "Movimento com integridade e desfazer",
+      "status": "PASS",
+      "duration_s": 0.0022,
+      "checks": [
+        {
+          "name": "destino existe com o mesmo conteúdo",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "origem removida",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "journal COMMITTED",
+          "ok": true,
+          "detail": "COMMITTED"
+        },
+        {
+          "name": "estados registrados",
+          "ok": true,
+          "detail": "['CLAIMED', 'PREPARED', 'PUBLISHED', 'COMMITTED']"
+        },
+        {
+          "name": "desfazer planejado",
+          "ok": true,
+          "detail": "OK"
+        },
+        {
+          "name": "origem restaurada com o mesmo conteúdo",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "destino removido",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "desfazer é operação journalada",
+          "ok": true,
+          "detail": "UNDO/COMMITTED"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "Destino existente",
+      "status": "PASS",
+      "duration_s": 0.0012,
+      "checks": [
+        {
+          "name": "plano marca conflito de destino",
+          "ok": true,
+          "detail": "DEST_EXISTS: destino já existe com conteúdo distinto"
+        },
+        {
+          "name": "executor recusa",
+          "ok": true,
+          "detail": "FAILED"
+        },
+        {
+          "name": "destino preservado",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "origem preservada",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "name": "Destino criado após a prévia",
+      "status": "PASS",
+      "duration_s": 0.0013,
+      "checks": [
+        {
+          "name": "operação falha",
+          "ok": true,
+          "detail": "FAILED / Conflict: destino passou a existir após a prévia"
+        },
+        {
+          "name": "destino tardio preservado",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "origem preservada",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "name": "Origem modificada após a prévia",
+      "status": "PASS",
+      "duration_s": 0.0012,
+      "checks": [
+        {
+          "name": "operação invalidada",
+          "ok": true,
+          "detail": "FAILED / Invalidated: metadados da origem mudaram desde a prévia"
+        },
+        {
+          "name": "nenhum destino criado",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "origem preservada",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "name": "Escape por symlink",
+      "status": "PASS",
+      "duration_s": 0.003,
+      "checks": [
+        {
+          "name": "symlink final rejeitado",
+          "ok": true,
+          "detail": "SRC_SYMLINK: origem é symlink (rejeitada no MVP)"
+        },
+        {
+          "name": "travessia por diretório symlink rejeitada",
+          "ok": true,
+          "detail": "INVALID_PATH: resolução ancorada rejeitou 'linkdir/secret.txt': [Errno 40] Too many levels of symbolic links: 'linkdir'"
+        },
+        {
+          "name": "segredo intacto",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "nada copiado/movido",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "name": "Symlink quebrado no destino",
+      "status": "PASS",
+      "duration_s": 0.0014,
+      "checks": [
+        {
+          "name": "destino symlink é tratado como ocupado",
+          "ok": true,
+          "detail": "DEST_EXISTS: destino já existe com conteúdo distinto"
+        },
+        {
+          "name": "executor recusa",
+          "ok": true,
+          "detail": "FAILED"
+        },
+        {
+          "name": "symlink quebrado preservado",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "alvo do symlink não foi criado",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "origem preservada",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "name": "Tentativas de traversal",
+      "status": "PASS",
+      "duration_s": 0.0011,
+      "checks": [
+        {
+          "name": ".. na origem rejeitado",
+          "ok": true,
+          "detail": "travessia com '..' não é permitida no MVP"
+        },
+        {
+          "name": "absoluto rejeitado",
+          "ok": true,
+          "detail": "caminho absoluto não é permitido"
+        },
+        {
+          "name": ".. no meio rejeitado",
+          "ok": true,
+          "detail": "travessia com '..' não é permitida no MVP"
+        },
+        {
+          "name": ".. no destino rejeitado",
+          "ok": true,
+          "detail": "travessia com '..' não é permitida no MVP"
+        },
+        {
+          "name": "normalização de . e // aceita",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "segredo intacto",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "name": "Arquivos de download incompleto",
+      "status": "PASS",
+      "duration_s": 0.002,
+      "checks": [
+        {
+          "name": "incompletos classificados e ignorados",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "prontos movidos",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "journal sem operações para incompletos",
+          "ok": true,
+          "detail": "2"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "name": "Destino modificado antes de desfazer",
+      "status": "PASS",
+      "duration_s": 0.0016,
+      "checks": [
+        {
+          "name": "desfazer recusado",
+          "ok": true,
+          "detail": "DEST_MODIFIED"
+        },
+        {
+          "name": "destino modificado preservado",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "origem não recriada",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "recusa registrada no journal",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "name": "Origem recriada antes de desfazer",
+      "status": "PASS",
+      "duration_s": 0.0015,
+      "checks": [
+        {
+          "name": "desfazer recusado",
+          "ok": true,
+          "detail": "SOURCE_RECREATED"
+        },
+        {
+          "name": "arquivo recriado preservado",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "arquivo movido preservado",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "name": "Interrupção entre nova referência e remoção da origem",
+      "status": "PASS",
+      "duration_s": 0.0942,
+      "checks": [
+        {
+          "name": "mesmo FS: worker interrompido",
+          "ok": true,
+          "detail": "rc=42"
+        },
+        {
+          "name": "mesmo FS: journal não sabe do rename",
+          "ok": true,
+          "detail": "PREPARED"
+        },
+        {
+          "name": "mesmo FS: recuperação conclui COMMITTED",
+          "ok": true,
+          "detail": "COMMITTED"
+        },
+        {
+          "name": "mesmo FS: conteúdo íntegro",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "entre FS: worker interrompido",
+          "ok": true,
+          "detail": "rc=42"
+        },
+        {
+          "name": "entre FS: duas cópias existem antes da recuperação",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "entre FS: estado AMBIGUOUS_BOTH_EXIST",
+          "ok": true,
+          "detail": "AMBIGUOUS_BOTH_EXIST"
+        },
+        {
+          "name": "entre FS: nenhuma cópia apagada",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "entre FS: conteúdo idêntico",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "name": "Hard links versus cópias independentes",
+      "status": "PASS",
+      "duration_s": 0.0019,
+      "checks": [
+        {
+          "name": "mesmo inode após mover um dos nomes",
+          "ok": true,
+          "detail": "29903 vs 29903"
+        },
+        {
+          "name": "link count preservado (2)",
+          "ok": true,
+          "detail": "2/2"
+        },
+        {
+          "name": "conteúdo acessível pelos dois nomes",
+          "ok": true,
+          "detail": "g/h"
+        },
+        {
+          "name": "três nomes, duas réplicas independentes",
+          "ok": true,
+          "detail": "inodes=2 hashes=1"
+        },
+        {
+          "name": "hard link não é contado como duplicata",
+          "ok": true,
+          "detail": "inodes=2"
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "name": "Movimento para o próprio arquivo",
+      "status": "PASS",
+      "duration_s": 0.0013,
+      "checks": [
+        {
+          "name": "mesmo caminho detectado",
+          "ok": true,
+          "detail": "SELF_MOVE: origem e destino são o mesmo caminho"
+        },
+        {
+          "name": "caminho equivalente detectado",
+          "ok": true,
+          "detail": "SELF_MOVE: origem e destino são o mesmo caminho"
+        },
+        {
+          "name": "hardlink de si mesmo é no-op",
+          "ok": true,
+          "detail": "SELF_NOOP: destino é outro hardlink do mesmo objeto"
+        },
+        {
+          "name": "executor recusa o no-op",
+          "ok": true,
+          "detail": "FAILED"
+        },
+        {
+          "name": "ambos os nomes preservados",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "X01",
+      "name": "Falha de permissão",
+      "status": "PASS",
+      "duration_s": 0.0013,
+      "checks": [
+        {
+          "name": "operação falha com permissão negada",
+          "ok": true,
+          "detail": "FAILED / PermissionError: [Errno 13] Permission denied: 'x.txt'"
+        },
+        {
+          "name": "origem intacta",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "destino não criado",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "X02",
+      "name": "Falta de espaço simulada (injeção de ENOSPC)",
+      "status": "PASS",
+      "duration_s": 0.0517,
+      "checks": [
+        {
+          "name": "operação falha",
+          "ok": true,
+          "detail": "FAILED / OSError: [Errno 28] ENOSPC injetado pelo PoC"
+        },
+        {
+          "name": "nenhum arquivo final publicado",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "temporário limpo",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "origem intacta",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "limitação registrada: ENOSPC foi injetado, não real",
+          "ok": true,
+          "detail": "injeção em fp_engine._execute_cross_fs"
+        }
+      ]
+    },
+    {
+      "id": "X03",
+      "name": "Origem removida externamente",
+      "status": "PASS",
+      "duration_s": 0.0015,
+      "checks": [
+        {
+          "name": "operação falha",
+          "ok": true,
+          "detail": "FAILED / FileNotFoundError: [Errno 2] No such file or directory: 'x.txt'"
+        },
+        {
+          "name": "nenhum destino criado",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "erro registrado no journal",
+          "ok": true,
+          "detail": "FileNotFoundError: [Errno 2] No such file or directory: 'x.txt'"
+        }
+      ]
+    },
+    {
+      "id": "X04",
+      "name": "Destino removível desconectado (simulado)",
+      "status": "PASS",
+      "duration_s": 0.0012,
+      "checks": [
+        {
+          "name": "operação falha",
+          "ok": true,
+          "detail": "FAILED / FileNotFoundError: [Errno 2] No such file or directory: 'usb'"
+        },
+        {
+          "name": "origem intacta",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "nada publicado no destino desconectado",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "limitação registrada: desconexão foi simulada por renomeação de diretório",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "X05",
+      "name": "Falha de journal",
+      "status": "PASS",
+      "duration_s": 0.1654,
+      "checks": [
+        {
+          "name": "A: worker termina com erro",
+          "ok": true,
+          "detail": "rc=1"
+        },
+        {
+          "name": "A: journal não avançou",
+          "ok": true,
+          "detail": "CLAIMED"
+        },
+        {
+          "name": "A: recuperação ABORTED",
+          "ok": true,
+          "detail": "ABORTED"
+        },
+        {
+          "name": "A: origem intacta",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "B: worker termina com erro",
+          "ok": true,
+          "detail": "rc=1"
+        },
+        {
+          "name": "B: recuperação reconhece COMMITTED",
+          "ok": true,
+          "detail": "COMMITTED"
+        },
+        {
+          "name": "B: destino íntegro",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "B: origem consumida",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "C: worker termina com erro",
+          "ok": true,
+          "detail": "rc=1"
+        },
+        {
+          "name": "C: recuperação ABORTED",
+          "ok": true,
+          "detail": "ABORTED"
+        },
+        {
+          "name": "C: temporário limpo",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "C: origem intacta",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "C: nenhum destino final",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "X06",
+      "name": "Reinício inesperado da aplicação",
+      "status": "PASS",
+      "duration_s": 0.0918,
+      "checks": [
+        {
+          "name": "worker caiu",
+          "ok": true,
+          "detail": "rc=42"
+        },
+        {
+          "name": "recuperação ABORTED",
+          "ok": true,
+          "detail": "ABORTED"
+        },
+        {
+          "name": "não repete automaticamente",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "crash em TEMP_READY",
+          "ok": true,
+          "detail": "rc=42"
+        },
+        {
+          "name": "recuperação ABORTED",
+          "ok": true,
+          "detail": "ABORTED"
+        },
+        {
+          "name": "temporário limpo",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "origem intacta",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "X07",
+      "name": "Repetição da mesma operação",
+      "status": "PASS",
+      "duration_s": 0.0016,
+      "checks": [
+        {
+          "name": "segunda execução não altera estados",
+          "ok": true,
+          "detail": "{'COMMITTED': 1} -> {'COMMITTED': 1}"
+        },
+        {
+          "name": "destino não duplicado",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "novo plano detecta origem ausente",
+          "ok": true,
+          "detail": "SRC_MISSING: origem ausente: x.txt"
+        }
+      ]
+    },
+    {
+      "id": "X08",
+      "name": "Duas operações concorrentes",
+      "status": "PASS",
+      "duration_s": 0.19,
+      "checks": [
+        {
+          "name": "40 operações concluídas",
+          "ok": true,
+          "detail": "{'COMMITTED': 40}"
+        },
+        {
+          "name": "todos os destinos corretos",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "cada op reivindicada exatamente uma vez",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "exatamente uma operação vence",
+          "ok": true,
+          "detail": "FAILED/COMMITTED"
+        },
+        {
+          "name": "exatamente um destino existe",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "conteúdo preservado",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "origem consumida",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "X09",
+      "name": "Regras contraditórias",
+      "status": "PASS",
+      "duration_s": 0.0009,
+      "checks": [
+        {
+          "name": "empate de prioridade gera CONFLICT",
+          "ok": true,
+          "detail": "regras de mesma prioridade apontam para destinos diferentes: Backup, Finance"
+        },
+        {
+          "name": "conflito lista as regras",
+          "ok": true,
+          "detail": "['Backup', 'Finance', 'Docs']"
+        },
+        {
+          "name": "regra única decide",
+          "ok": true,
+          "detail": "regra Docs (prioridade 10) venceu entre 1 candidata(s)"
+        },
+        {
+          "name": "maior prioridade vence",
+          "ok": true,
+          "detail": "regra Finance (prioridade 20) venceu entre 2 candidata(s)"
+        },
+        {
+          "name": "sem correspondência",
+          "ok": true,
+          "detail": "nenhuma regra casou"
+        },
+        {
+          "name": "explicação sempre presente",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "X10",
+      "name": "Ciclos de movimentação",
+      "status": "PASS",
+      "duration_s": 0.0023,
+      "checks": [
+        {
+          "name": "ciclo direto detectado",
+          "ok": true,
+          "detail": "[('CYCLE', 'ciclo de movimentação detectado; requer intervenção humana'), ('CYCLE', 'ciclo de movimentação detectado; requer intervenção humana')]"
+        },
+        {
+          "name": "arquivos intactos",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "cadeia ordenada topologicamente",
+          "ok": true,
+          "detail": "['c2.txt', 'c1.txt']"
+        },
+        {
+          "name": "cadeia executada sem sobrescrita",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "journal completo",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "X11",
+      "name": "Nomes Unicode",
+      "status": "PASS",
+      "duration_s": 0.0036,
+      "checks": [
+        {
+          "name": "todos os nomes são movidos",
+          "ok": true,
+          "detail": "[('OK', ''), ('OK', ''), ('OK', ''), ('OK', ''), ('OK', '')]"
+        },
+        {
+          "name": "bytes dos nomes preservados",
+          "ok": true,
+          "detail": "['café-NFD.txt', 'café-NFC.txt', 'zero\\u200bwidth.txt', 'مرحبا.txt', '📄-orçamento.pdf']"
+        },
+        {
+          "name": "NFC e NFD coexistem no Linux",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "colisão NFC detectada",
+          "ok": true,
+          "detail": "[('DEST_COLLISION_NORMALIZED', 'destinos colidem após normalização Unicode (NFC)'), ('DEST_COLLISION_NORMALIZED', 'destinos colidem após normalização Unicode (NFC)')]"
+        }
+      ]
+    },
+    {
+      "id": "X12",
+      "name": "Caracteres especiais e nomes longos",
+      "status": "PASS",
+      "duration_s": 0.0051,
+      "checks": [
+        {
+          "name": "todos movidos",
+          "ok": true,
+          "detail": "[('OK', ''), ('OK', ''), ('OK', ''), ('OK', ''), ('OK', ''), ('OK', ''), ('OK', ''), ('OK', ''), ('OK', '')]"
+        },
+        {
+          "name": "nomes exatos preservados",
+          "ok": true,
+          "detail": "['$(reboot).txt', '-rf.txt', '`id`.txt', 'a;b.txt', 'back\\\\slash.txt', 'linha\\nquebrada.txt', 'quote\"duplo.txt', \"single'quote.txt\", 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.txt']"
+        },
+        {
+          "name": "conteúdo íntegro",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "nome > NAME_MAX é sinalizado",
+          "ok": true,
+          "detail": "NAME_TOO_LONG: nome de destino excede NAME_MAX (255 bytes)"
+        }
+      ]
+    },
+    {
+      "id": "X13",
+      "name": "Escala com 100 arquivos",
+      "status": "PASS",
+      "duration_s": 0.0469,
+      "checks": [
+        {
+          "name": "100: todas planejadas",
+          "ok": true,
+          "detail": "n=100 plan=0.02s exec=0.02s rss=25.7MB"
+        },
+        {
+          "name": "100: todas executadas",
+          "ok": true,
+          "detail": "n=100 plan=0.02s exec=0.02s rss=25.7MB"
+        },
+        {
+          "name": "100: destino íntegro",
+          "ok": true,
+          "detail": "n=100 plan=0.02s exec=0.02s rss=25.7MB"
+        }
+      ]
+    },
+    {
+      "id": "X14",
+      "name": "Escala com 1.000 arquivos",
+      "status": "PASS",
+      "duration_s": 0.446,
+      "checks": [
+        {
+          "name": "1000: todas planejadas",
+          "ok": true,
+          "detail": "n=1000 plan=0.16s exec=0.24s rss=29.2MB"
+        },
+        {
+          "name": "1000: todas executadas",
+          "ok": true,
+          "detail": "n=1000 plan=0.16s exec=0.24s rss=29.2MB"
+        },
+        {
+          "name": "1000: destino íntegro",
+          "ok": true,
+          "detail": "n=1000 plan=0.16s exec=0.24s rss=29.2MB"
+        }
+      ]
+    },
+    {
+      "id": "X15",
+      "name": "Escala com 10.000 arquivos",
+      "status": "PASS",
+      "duration_s": 4.4491,
+      "checks": [
+        {
+          "name": "10000: todas planejadas",
+          "ok": true,
+          "detail": "n=10000 plan=1.62s exec=2.35s rss=57.2MB"
+        },
+        {
+          "name": "10000: todas executadas",
+          "ok": true,
+          "detail": "n=10000 plan=1.62s exec=2.35s rss=57.2MB"
+        },
+        {
+          "name": "10000: destino íntegro",
+          "ok": true,
+          "detail": "n=10000 plan=1.62s exec=2.35s rss=57.2MB"
+        }
+      ]
+    },
+    {
+      "id": "X16",
+      "name": "Cancelamento de operação em andamento",
+      "status": "PASS",
+      "duration_s": 0.073,
+      "checks": [
+        {
+          "name": "cancelou no meio",
+          "ok": true,
+          "detail": "{'CANCELLED': 90, 'COMMITTED': 10}"
+        },
+        {
+          "name": "restante marcado CANCELLED",
+          "ok": true,
+          "detail": "{'CANCELLED': 90, 'COMMITTED': 10}"
+        },
+        {
+          "name": "nenhum estado não terminal",
+          "ok": true,
+          "detail": "{'CANCELLED': 90, 'COMMITTED': 10}"
+        },
+        {
+          "name": "desfazer do subconjunto concluído",
+          "ok": true,
+          "detail": "OK"
+        }
+      ]
+    },
+    {
+      "id": "X17",
+      "name": "Interrupções em diferentes pontos",
+      "status": "PASS",
+      "duration_s": 0.2368,
+      "checks": [
+        {
+          "name": "PREPARED: estado ABORTED",
+          "ok": true,
+          "detail": "rc=42 estado=ABORTED"
+        },
+        {
+          "name": "PREPARED: conteúdo preservado",
+          "ok": true,
+          "detail": "hashes=1"
+        },
+        {
+          "name": "AFTER_RENAME: estado COMMITTED",
+          "ok": true,
+          "detail": "rc=42 estado=COMMITTED"
+        },
+        {
+          "name": "AFTER_RENAME: conteúdo preservado",
+          "ok": true,
+          "detail": "hashes=1"
+        },
+        {
+          "name": "TEMP_READY: estado ABORTED",
+          "ok": true,
+          "detail": "rc=42 estado=ABORTED"
+        },
+        {
+          "name": "TEMP_READY: conteúdo preservado",
+          "ok": true,
+          "detail": "hashes=1"
+        },
+        {
+          "name": "AFTER_PUBLISH: estado AMBIGUOUS_BOTH_EXIST",
+          "ok": true,
+          "detail": "rc=42 estado=AMBIGUOUS_BOTH_EXIST"
+        },
+        {
+          "name": "AFTER_PUBLISH: conteúdo preservado",
+          "ok": true,
+          "detail": "hashes=1"
+        },
+        {
+          "name": "SRC_REMOVED: estado COMMITTED",
+          "ok": true,
+          "detail": "rc=42 estado=COMMITTED"
+        },
+        {
+          "name": "SRC_REMOVED: conteúdo preservado",
+          "ok": true,
+          "detail": "hashes=1"
+        }
+      ]
+    },
+    {
+      "id": "X18",
+      "name": "Teste de propriedades com falhas aleatórias",
+      "status": "PASS",
+      "duration_s": 0.4851,
+      "checks": [
+        {
+          "name": "rodada 0: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 0: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 0: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "rodada 2: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 2: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 2: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "rodada 3: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 3: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 3: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "rodada 4: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 4: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 4: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "rodada 5: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 5: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 5: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "rodada 6: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 6: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 6: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "rodada 7: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 7: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 7: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "rodada 8: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 8: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 8: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "rodada 9: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 9: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 9: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "rodada 10: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 10: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 10: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "rodada 11: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 11: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 11: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "rodada 12: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 12: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 12: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "rodada 13: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 13: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 13: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "rodada 14: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 14: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 14: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "rodada 15: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 15: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 15: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "rodada 16: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 16: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 16: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "rodada 17: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 17: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 17: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "rodada 19: nenhum conteúdo perdido",
+          "ok": true,
+          "detail": "faltando=0"
+        },
+        {
+          "name": "rodada 19: journal reconciliado",
+          "ok": true,
+          "detail": "0 não terminais"
+        },
+        {
+          "name": "rodada 19: destinos commitados existem",
+          "ok": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "id": "X19",
+      "name": "Movimento real entre sistemas de arquivos com desfazer",
+      "status": "PASS",
+      "duration_s": 0.009,
+      "checks": [
+        {
+          "name": "plano detecta troca de sistema de arquivos",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "operação concluída",
+          "ok": true,
+          "detail": "COMMITTED"
+        },
+        {
+          "name": "conteúdo íntegro no destino",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "origem removida",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "journal registra cópia entre FS",
+          "ok": true,
+          "detail": "{\"cross_fs\": true, \"dst_ident\": {\"ctime_ns\": 0, \"dev\": 0, \"ino\": 0, \"mode\": 33188, \"mtime_ns\": 0, \"nlink\": 1, \"sha256\": \"c0e58cc2b08eb6d1ddd1c90fe2db50cc0b22b17f98cb5c49444da6f99927a6b2\", \"size\": 1048576}}"
+        },
+        {
+          "name": "desfazer entre FS concluído",
+          "ok": true,
+          "detail": "COMMITTED"
+        },
+        {
+          "name": "conteúdo restaurado na origem",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "destino removido",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "X20",
+      "name": "Caminho profundo",
+      "status": "PASS",
+      "duration_s": 0.004,
+      "checks": [
+        {
+          "name": "caminho com ~3.3k caracteres planejado",
+          "ok": true,
+          "detail": "OK:  (len=3451)"
+        },
+        {
+          "name": "movimento concluído",
+          "ok": true,
+          "detail": "COMMITTED"
+        },
+        {
+          "name": "conteúdo íntegro",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "limitação registrada: > PATH_MAX exige resolução componente a componente",
+          "ok": true,
+          "detail": "len=3451"
+        }
+      ]
+    },
+    {
+      "id": "X21",
+      "name": "Tipos especiais, colisões e permissão de leitura",
+      "status": "PASS",
+      "duration_s": 0.0015,
+      "checks": [
+        {
+          "name": "FIFO rejeitado como tipo especial",
+          "ok": true,
+          "detail": "SRC_NOT_REGULAR: origem não é arquivo regular (mode=0o10644)"
+        },
+        {
+          "name": "destino diretório tratado como conflito",
+          "ok": true,
+          "detail": "DEST_EXISTS: destino já existe com conteúdo distinto"
+        },
+        {
+          "name": "colisão por caixa detectada",
+          "ok": true,
+          "detail": "[('DEST_COLLISION_CASE', 'destino colide por caixa em FS case-insensitive (aviso de portabilidade)'), ('DEST_COLLISION_CASE', 'destino colide por caixa em FS case-insensitive (aviso de portabilidade)')]"
+        },
+        {
+          "name": "arquivo ilegível reportado, não move",
+          "ok": true,
+          "detail": "SRC_UNREADABLE: sem permissão de leitura: [Errno 13] Permission denied: 'secret.txt'"
+        },
+        {
+          "name": "nada foi movido nos casos inválidos",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    }
+  ]
+}
